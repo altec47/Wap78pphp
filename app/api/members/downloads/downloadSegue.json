@@ -1,0 +1,25 @@
+[
+  {
+    "name": "",
+    "module": "auth",
+    "action": "restrict",
+    "options": {
+      "provider": "security",
+      "permissions": [
+        "Member"
+      ],
+      "loginUrl": "/",
+      "forbiddenUrl": "/"
+    }
+  },
+  {
+    "name": "fileDownload",
+    "module": "fs",
+    "action": "download",
+    "options": {
+      "path": "/public/assets/downloads/Segue/march_2024.pdf",
+      "filename": "Segue.pdf"
+    },
+    "outputType": "boolean"
+  }
+]

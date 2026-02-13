@@ -1,0 +1,65 @@
+{
+  "projectName": "members-78",
+  "styleFile": "/css/style.css",
+  "assetsFolder": "/assets",
+  "designFramework": "bootstrap5",
+  "frameworks": [
+    {
+      "name": "fontawesome_5",
+      "type": "cdn"
+    },
+    {
+      "name": "bootstrap5",
+      "type": "local"
+    },
+    {
+      "name": "appConnect",
+      "type": "local"
+    }
+  ],
+  "hostingType": "wappler",
+  "projectServerModel": "node",
+  "runtime": "capacitor",
+  "webRootFolder": "/public",
+  "useRouting": true,
+  "addBase": true,
+  "routingHandler": "node",
+  "projectLinksType": "site",
+  "targets": [
+    {
+      "name": "Development",
+      "remoteURL": "http://localhost:3000",
+      "targetType": "wappler",
+      "databaseConnectionType": "sqlite",
+      "sqliteDbFile": "/db/db_dev.sqlite3"
+    },
+    {
+      "name": "CNY",
+      "remoteURL": "https://members.cnymusicians.org",
+      "access": "ftp",
+      "databaseConnectionType": "sqlite",
+      "sqliteDbFile": "/db/db_dev.sqlite3",
+      "ftpServer": "mi3-ts114.a2hosting.com",
+      "ftpPort": 21,
+      "ftpRemoteFolder": "members",
+      "ftpUser": "irjmraln",
+      "ftpPassword": "v2:c2bbdc8be33d72ae65b7d021ef541e6f572f624e0e6855ca842fca7dce26"
+    },
+    {
+      "name": "JL-Haas",
+      "remoteURL": "https://jl-haas.com",
+      "databaseConnectionType": "sqlite",
+      "sqliteDbFile": "/db/db_dev.sqlite3",
+      "usage": "production",
+      "access": "ftp",
+      "ftpServer": "s1086.usc1.mysecurecloudhost.com",
+      "ftpPort": 21,
+      "ftpRemoteFolder": "members",
+      "ftpUser": "jlhaasco",
+      "ftpPassword": "v2:48b56593fe113d03ca886e3361d867a61d7e1b33e22954848ce5ba4c2553"
+    }
+  ],
+  "activeTarget": "Development",
+  "projectType": "web",
+  "extensions": []
+}

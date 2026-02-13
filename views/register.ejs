@@ -1,0 +1,74 @@
+<!-- Wappler include head-page="layouts/main" fontawesome_5="cdn" bootstrap5="local" is="dmx-app" id="registration" appConnect="local" components="{dmxValidator:{},dmxNotifications:{}}" -->
+<dmx-serverconnect id="scUserLoggedin" url="/api/security/user_loggedin"></dmx-serverconnect>
+<dmx-notifications id="notifies1"></dmx-notifications>
+<div class="container">
+    <form id="frmRegister1" is="dmx-serverconnect-form" method="post" action="/api/security/user_registration" dmx-on:success="scUserLoggedin.load({});notifies1.success('Thank you for regeresting. You are now logged in.');browser1.goto('/members/index')">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-8 col-xl-6">
+                <div class="row">
+                    <div class="col text-center">
+                        <h1>Register</h1>
+                        <p class="text-h3">Enter your registration details below.</p>
+                    </div>
+                </div>
+                <div class="row align-items-center">
+                    <div class="col mt-4">
+                        <input type="text" id="inp_first_name" name="first_name" class="form-control" placeholder="First Name" required="">
+                    </div>
+                    <div class="col mt-4">
+                        <input type="text" id="inp_last_name" name="last_name" class="form-control" placeholder="Last Name" required="">
+                    </div>
+                </div>
+                <div class="row align-items-center mt-4">
+                    <div class="col">
+                        <input type="email" id="inp_email" name="email" class="form-control" placeholder="Email" required="" data-rule-email="" dmx-bind:value="query.email">
+                        <input id="code" name="code" type="hidden" readonly="true" class="form-control" dmx-bind:value="query.code">
+                    </div>
+                </div>
+                <div class="row align-items-center mt-4">
+                    <div class="col">
+                        <input id="inp_member_id" name="member_id" class="form-control" placeholder="Member ID" required="">
+                    </div>
+                </div>
+                <div class="row align-items-center mt-4">
+                    <div class="col-6">
+                        <h6>Password must be at least 8 characters, with one uppercase, one lowercase, one number and one special character</h6>
+                        <div class="form-group">
+                            <div class="input-group mb-4">
+                                <input dmx-bind:type="var_passwordtoggle.value" name="password" id="password" type="password" class="form-control" placeholder="Password" required="" data-rule-pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{8,}" data-msg-pattern="Password must be at least 8 characters, with one uppercase, one lowercase, one number and one special character.">
+                                <div class="input-group-append">
+                                    <span class="input-group-text" dmx-on:click="var_passwordtoggle.setValue('text')" dmx-show="var_passwordtoggle.value == 'password'">
+                                        <i class="fa fa-eye"></i>
+                                    </span>
+                                    <span class="input-group-text" dmx-on:click="var_passwordtoggle.setValue('password')" dmx-show="var_passwordtoggle.value == 'text'">
+                                        <i class="fa fa-eye-slash"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row justify-content-start ">
+                        <div class="col-5">
+                            <h6>Confirm</h6>
+                            <div class="col">
+                                <input type="password" id="inp_password2" name="password2" class="form-control" placeholder="Confirm Password" required="" data-rule-equalto="password">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-start mt-4">
+                    <div class="col">
+                        <!--<div class="form-check-1">
+                            <label class="form-check-label">
+                                <input type="checkbox" class="form-check-input" required="">
+                                I Read and Accept <a href="#">Terms and Conditions</a>
+                            </label>
+                        </div>-->
+                        <button id="register1_submit" class="btn mt-4 btn-primary" type="submit">Register</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<meta name="ac:route" content="/register">

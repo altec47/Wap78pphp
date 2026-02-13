@@ -1,0 +1,228 @@
+<!doctype html>
+<html>
+
+<head>
+<link rel="stylesheet" href="/bootstrap/5/css/bootstrap.min.css" />
+
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
+
+<link rel="stylesheet" href="/dmxAppConnect/dmxValidator/dmxValidator.css" />
+
+<script src="/dmxAppConnect/dmxAppConnect.js"></script><script src="/dmxAppConnect/dmxValidator/dmxValidator.js" defer></script>
+
+<script src="/dmxAppConnect/dmxBootstrap5Offcanvas/dmxBootstrap5Offcanvas.js" defer></script>
+
+<script src="/dmxAppConnect/dmxFormatter/dmxFormatter.js" defer></script>
+
+<script src="/dmxAppConnect/dmxBootstrap5Alert/dmxBootstrap5Alert.js" defer></script>
+
+<script src="/dmxAppConnect/dmxBootstrap5Navigation/dmxBootstrap5Navigation.js" defer></script>
+
+<script src="/dmxAppConnect/dmxBrowser/dmxBrowser.js" defer></script>
+
+<link rel="stylesheet" href="/dmxAppConnect/dmxNotifications/dmxNotifications.css" />
+
+<script src="/dmxAppConnect/dmxNotifications/dmxNotifications.js" defer></script>
+
+<script src="/dmxAppConnect/dmxRouting/dmxRouting.js" defer></script>
+
+<script src="/dmxAppConnect/dmxStateManagement/dmxStateManagement.js" defer></script>
+
+<script src="/dmxAppConnect/dmxBootstrap5Modal/dmxBootstrap5Modal.js" defer></script>
+
+  <base href="/">
+  
+  <dmx-value id="var_passwordtoggle" dmx-bind:value="'password'"></dmx-value>
+  <meta charset="UTF-8">
+  <title> Members Login</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body is="dmx-app" id="main">
+
+
+
+  <header>
+    <dmx-query-manager id="query1"></dmx-query-manager><dmx-notifications id="notifies2"></dmx-notifications>
+    <div is="dmx-browser" id="browser1"></div>
+    <div class="container-fluid nav-header">
+      <div class="row">
+        <div class="col d-flex justify-content-around text-bg-primary nav-header pt-xl-3">
+          <h2 class="ms-0 ps-0">Local 78 AFM&nbsp;<i class="fas fa-users text-warning">&nbsp;</i></h2>
+          <nav class="navbar navbar-expand-lg ">
+            <button class="navbar-toggler bg-info" type="button" data-bs-toggle="collapse" data-bs-target="#navbar1_collapse" aria-controls="navbar1_collapse" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbar1_collapse">
+              <div class="navbar-nav">
+                <a class="nav-item nav-link active text-light" href="https://www.jl-haas.com/cny6">Home</a>
+                <a class="nav-item nav-link text-light" href="#">
+                  Contact</a>
+              </div><button id="btnLogout" class="btn text-light" dmx-on:click="scLogout.load({});scUserLoggedin.reset();notifies2.success();browser1.goto('/',true)" dmx-show="value==scUserLoggedin.data.identity">Logout</button>
+              <button id="btnLogin" class="btn text-light" dmx-on:click="modal1.show()">Login/Register</button>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+
+
+
+    <div class="modal" id="modal1" is="dmx-bs5-modal" tabindex="-1">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-body">
+            <div class="row">
+              <div class="col">
+                <ul class="nav nav-justified nav-tabs" id="navTabs1_tabs" role="tablist">
+                  <li class="nav-item">
+                    <a class="nav-link active text-bg-primary" id="navTabs1_1_tab" data-bs-toggle="tab" href="#" data-bs-target="#navTabs1_1" role="tab" aria-controls="navTabs1_1" aria-selected="true">Login</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link text-bg-success" id="navTabs1_2_tab" data-bs-toggle="tab" href="#" data-bs-target="#navTabs1_2" role="tab" aria-controls="navTabs1_2" aria-selected="false">Register</a>
+                  </li>
+                </ul>
+                <div class="tab-content" id="navTabs1_content">
+                  <div class="tab-pane fade show active" id="navTabs1_1" role="tabpanel">
+                    <div class="container-fluid">
+                      <form id="frmLogin" method="post" is="dmx-serverconnect-form" action="/api/security/user_login" dmx-on:success="scUserLoggedin.load({});notifies2.success('You are now logged in.');modal1.hide();browser1.goto('/members/index')" dmx-on:unauthorized="notifies2.danger('Unauthorized')">
+                        <div class="row">
+                          <div class="col-12 ">
+                            <div class="row">
+                              <div class="col">
+                                <h1>Log In</h1>
+                                <p class="text-h3">Enter your details below.</p>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col mt-4">
+                                <input type="text" id="email" name="email" class="form-control" placeholder="Email" required="">
+                              </div>
+                            </div>
+                            <div class="row mt-4">
+                              <div class="col">
+                                <!--<input type="password" id="password" name="password" class="form-control" placeholder="Password" required="">-->
+                                <input dmx-bind:type="var_passwordtoggle.value" name="password" id="password" type="password" class="form-control" placeholder="Password">
+                                                    <div class="input-group-append">
+                                                        <span class="input-group-text" dmx-on:click="var_passwordtoggle.setValue('text')" dmx-show="var_passwordtoggle.value == 'password'">
+                                                            <i class="fa fa-eye"></i>
+                                                        </span>
+                                                        <span class="input-group-text" dmx-on:click="var_passwordtoggle.setValue('password')" dmx-show="var_passwordtoggle.value == 'text'">
+                                                            <i class="fa fa-eye-slash"></i>
+                                                        </span>
+                                                    </div>
+                              </div>
+                            </div>
+                            <div class="row mt-4">
+
+                              <div class="col mb-lg-2">
+                                <button id="btnCancel" class="btn btn-secondary" dmx-on:click="modal1.hide()">Cancel</button><button id="login1_submit" class="btn btn-primary ms-lg-2" type="submit">Submit</button>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col">
+                                <button id="btn1" class="btn btn-primary" dmx-on:click.prevent="modal1.hide();modalForgotPassword.show()">Forgot Password?</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                  <div class="tab-pane fade" id="navTabs1_2" role="tabpanel">
+                    <div class="container">
+                      <form id="RegisterForm" method="post" is="dmx-serverconnect-form" action="/api/security/user_registration_request" dmx-on:success="notifies2.success('You will receive a link to the secure registration page');modal1.hide();RegisterForm.reset()">
+                        <div class="row justify-content-center">
+                          <div class="col">
+                            <div class="row">
+                              <div class="col text-center">
+                                <h2>Register Request</h2>
+                                <p class="text-h3">Enter your email&nbsp; below.</p>
+                                <p>When you submit this request, you will receive an email containing a link to a secure Registration form.</p>
+                              </div>
+                            </div>
+                            <div class="row align-items-center mt-4">
+                              <div class="col">
+                                <input type="email" id="inp_email" name="email" class="form-control" placeholder="Email" required="" data-rule-email="">
+                              </div>
+                            </div>
+                            <div class="row justify-content-start mt-4">
+                              <div class="col">
+                                <div class="form-check">
+                                  <label class="form-check-label" id="checkTerms"><input type="checkbox" class="form-check-input" id="terms" name="terms"> I Read and Accepted <a href="/terms" internal="true">Terms and conditions</a></label>
+                                </div>
+                                <button id="btnCloseModal" class="btn btn-secondary mt-lg-4 mt-4" dmx-on:click="modal1.hide()">Cancel</button>
+                                <button id="register1_submit" class="btn mt-4 btn-success" type="submit">Register Request</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalForgotPassword" is="dmx-bs5-modal" tabindex="-1" dmx-on:hide-bs-modal="frmForgotPassword.reset()">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-body">
+            <div class="row">
+              <div class="col">
+                <h4 class="text-bg-primary pt-lg-2 pb-lg-2 ps-lg-2 text-center">Forgot Password?</h4>
+                <p>Once the form has been submitted, you will receive an email with the link to the password reset form.</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col">
+                <form id="frmForgotPassword" method="post" is="dmx-serverconnect-form" action="/api/security/password_request" dmx-on:success="notifies2.success('You will receive an email containing a link to the password reset page');modalForgotPassword.hide()">
+                  <div class="form-group mb-3 row">
+                    <label for="ForgotEmailPass" class="col-sm-2 col-form-label">Email</label>
+                    <div class="col-sm-10">
+                      <input type="text" class="form-control mb-lg-2 mb-2" id="ForgotEmailPass" name="email" aria-describedby="input1_help" placeholder="Enter your email address" required="" data-rule-email="">
+                      <button id="btnCancel" class="btn btn-secondary" dmx-on:click="modalForgotPassword.hide()">Cancel</button>
+                      <button id="btnsubmit" class="btn btn-primary" type="submit">Submit</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main is="dmx-view" id="content">
+      <%- await include(content, locals); %>
+
+
+    </main>
+  </main>
+  <footer class="footer">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col text-center p-3 footer">
+          <p class="mb-0">© 2023 CNY Musicians Local 78. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+
+
+  </footer>
+
+
+
+
+  <script src="/bootstrap/5/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

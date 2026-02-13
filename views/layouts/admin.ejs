@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+
+<head>
+  <base href="/">
+  <script src="/dmxAppConnect/dmxAppConnect.js"></script>
+  <meta charset="UTF-8">
+  <title>Admin</title>
+
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="/bootstrap/5/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/dmxAppConnect/dmxRouting/dmxRouting.js" defer></script>
+  <script src="/dmxAppConnect/dmxBootstrap5Offcanvas/dmxBootstrap5Offcanvas.js" defer></script>
+  <script src="/dmxAppConnect/dmxBootstrap5Navigation/dmxBootstrap5Navigation.js" defer></script>
+  <link rel="stylesheet" href="/dmxAppConnect/dmxNotifications/dmxNotifications.css" />
+  <script src="/dmxAppConnect/dmxNotifications/dmxNotifications.js" defer></script>
+  <script src="/dmxAppConnect/dmxBootstrap5Modal/dmxBootstrap5Modal.js" defer></script>
+  <link rel="stylesheet" href="/dmxAppConnect/dmxValidator/dmxValidator.css" />
+  <script src="/dmxAppConnect/dmxValidator/dmxValidator.js" defer></script>
+  <link rel="stylesheet" href="/dmxAppConnect/dmxBootstrap5TableGenerator/dmxBootstrap5TableGenerator.css" />
+  <script src="/dmxAppConnect/dmxDataTraversal/dmxDataTraversal.js" defer></script>
+  <script src="/dmxAppConnect/dmxFormatter/dmxFormatter.js" defer></script>
+  <script src="/dmxAppConnect/dmxBootbox5/bootstrap-modbox.min.js" defer></script>
+  <script src="/dmxAppConnect/dmxBootbox5/dmxBootbox5.js" defer></script>
+  <script src="/dmxAppConnect/dmxBrowser/dmxBrowser.js" defer></script>
+</head>
+
+<body is="dmx-app" id="admin">
+  <dmx-serverconnect id="scLoggedIn" url="/api/security/user_loggedin"></dmx-serverconnect>
+  <dmx-serverconnect id="sclogout" url="/api/security/user_logout" noload="true"></dmx-serverconnect>
+  <div is="dmx-browser" id="browser1"></div>
+  <dmx-notifications id="notifies1"></dmx-notifications>
+
+  <main class="ms-lg-0" ml-250>
+    <header>
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col nav-header">
+            <div class="d-flex justify-content-between nav-header">
+              <header class="">
+                <div class="container">
+                  <div class="row">
+                    <div class="col">
+                      <nav class="navbar navbar-expand-lg">
+                        <a class="navbar-brand ms-auto text-white" href="#">Admin</a>
+                        <button class="navbar-toggler bg-dark-subtle" type="button" data-bs-toggle="collapse" data-bs-target="#navbar1_collapse" aria-controls="navbar1_collapse" aria-expanded="false" aria-label="Toggle navigation">
+                          <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse text-light" id="navbar1_collapse">
+                          <div class="navbar-nav">
+                            <a class="nav-item nav-link active text-white" href="/admin/index" internal="true">Home</a>
+                            <a class="nav-item nav-link text-white" href="/admin/users" internal="true">&nbsp;Users</a>
+                            <a class="nav-item nav-link text-white" href="/admin/role" internal="true">UserRole</a>
+                            <a class="nav-item nav-link text-white" href="/members/index">Members</a>
+                            <a class="nav-item nav-link text-white" href="/logout" dmx-on:click="notifies1.success('You have logged out');browser1.goto('/logout')">Logout</a>
+
+                          </div>
+                        </div>
+                      </nav>
+                    </div>
+                  </div>
+                </div>
+              </header>
+              <!--<button id="btnshowOC" class="btn pt-xxl-0 pb-xxl-0" dmx-on:click="offcanvas1.show()"><i class="fas fa-align-left fa-lg"></i></button>
+              <button id="btnLogin" class="btn text-white" dmx-on:click="sclogout.load({});browser1.goto('/')">Log Out</button>-->
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+  </main>
+  <main is="dmx-view" id="content" class="ms-0 ps-0">
+
+    <%- await include(content, locals); %>
+    <footer>
+      <p class="text-lg-center text-bg-primary pt-lg-3 pb-lg-3 text-center pt-3 pb-3">© 2023 CNY Musicians Local 78. All rights reserved.</p>
+    </footer>
+  </main>
+
+
+  <script src="/bootstrap/5/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

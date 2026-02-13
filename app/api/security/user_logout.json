@@ -1,0 +1,17 @@
+{
+  "settings": {
+    "options": {
+      "nocsrf": true
+    }
+  },
+  "exec": {
+    "steps": {
+      "name": "",
+      "module": "auth",
+      "action": "logout",
+      "options": {
+        "provider": "security"
+      }
+    }
+  }
+}

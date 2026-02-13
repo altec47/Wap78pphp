@@ -1,0 +1,94 @@
+{
+  "settings": {
+    "options": {
+      "nocsrf": true
+    }
+  },
+  "meta": {
+    "options": {
+      "linkedFile": "/views/members/contact.ejs",
+      "linkedForm": "contact_form"
+    },
+    "$_POST": [
+      {
+        "type": "text",
+        "fieldName": "first_name",
+        "options": {
+          "rules": {
+            "core:required": {
+              "param": "",
+              "message": "Please enter your first name"
+            }
+          }
+        },
+        "name": "first_name"
+      },
+      {
+        "type": "text",
+        "fieldName": "last_name",
+        "options": {
+          "rules": {
+            "core:required": {
+              "param": "",
+              "message": "Please enter your last name"
+            }
+          }
+        },
+        "name": "last_name"
+      },
+      {
+        "type": "text",
+        "fieldName": "phone",
+        "name": "phone"
+      },
+      {
+        "type": "text",
+        "fieldName": "email",
+        "options": {
+          "rules": {
+            "core:required": {
+              "param": "",
+              "message": "Please enter your email address"
+            },
+            "core:email": {
+              "message": "Please enter a valid email address"
+            }
+          }
+        },
+        "name": "email"
+      },
+      {
+        "type": "text",
+        "fieldName": "message",
+        "options": {
+          "rules": {
+            "core:required": {
+              "param": "",
+              "message": "Please enter your message"
+            }
+          }
+        },
+        "name": "message"
+      }
+    ]
+  },
+  "exec": {
+    "steps": {
+      "name": "",
+      "module": "mail",
+      "action": "send",
+      "options": {
+        "instance": "mail",
+        "fromName": "{{$_POST.first_name+' '+$_POST.last_name}}",
+        "fromEmail": "{{$_POST.email}}",
+        "toName": "CNY Musicians",
+        "toEmail": "webmaster@cnymusicians.org",
+        "recipientType": "extended",
+        "cc": "{{$_POST.email}}",
+        "body": "<!doctype html>\n<html>\n\n<head>\n    <base href=\"file:///Users/altec2/Documents/coding/members-78%20/views/emailTemplate/\">\n    <meta charset=\"UTF-8\">\n    <title>Contact Message</title>\n\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, shrink-to-fit=no\">\n</head>\n\n<body is=\"dmx-app\" id=\"etemp\">\n    <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n        <tr>\n            <td align=\"center\" bgcolor=\"#f7f7f7\">\n                <table width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" class=\"container\">\n\n                    <tr>\n                        <td align=\"left\" bgcolor=\"#3a506b \" style=\"padding:20px; font-family: Arial, sans-serif; font-size:12px; line-height:22px; color:#ffffff\">\n\n                            <h1 style=\"font-size:24px; margin:0 0 20px 0;\">\n                                Local 78\n                            </h1>\n                            <p style=\"text-align:center; margin:10px 0;\">\n                            <h2>Contact Message</h2>\n                            <div class=\"contentArea\">\n                                <br>\n                                <p>\n                                    First Name: {{$_POST.first_name}}<br>\n                                    Last Name: {{$_POST.last_name}}<br>\n                                    Email: {{$_POST.email}}<br>\n                                    Phone: {{$_POST.phone}} <br>\n                                    Message: {{$_POST.message}}<br>\n\n                                </p>\n                                <p>We have recieved your message will get back to you asap.</p>\n                            </div>\n\n                        </td>\n                    </tr>\n                    <tr>\n                        <td align=\"center\" bgcolor=\"#3a506b \" style=\"padding:20px; font-family: Arial, sans-serif; font-size:12px; color:#ffffff;\">\n                            &copy; 2025 CNY Musicians Local 78. All rights reserved.\n                        </td>\n                    </tr>\n                </table>\n            </td>\n        </tr>\n    </table>\n</body>\n\n</html>",
+        "subject": "Contact Message",
+        "contentType": "html"
+      }
+    }
+  }
+}

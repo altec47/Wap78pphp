@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "options": {
+      "linkedFile": "/views/layouts/main.ejs",
+      "linkedForm": "RegisterForm"
+    },
+    "$_POST": [
+      {
+        "type": "text",
+        "fieldName": "email",
+        "options": {
+          "rules": {
+            "core:required": {
+              "param": ""
+            },
+            "core:email": {
+              "param": ""
+            }
+          }
+        },
+        "name": "email"
+      },
+      {
+        "type": "text",
+        "fieldName": "terms",
+        "name": "terms"
+      },
+      {
+        "type": "text",
+        "name": "staticCode"
+      }
+    ]
+  },
+  "exec": {
+    "steps": {
+      "name": "",
+      "module": "core",
+      "action": "condition",
+      "options": {
+        "if": "{{$_POST.staticCode==202678}}",
+        "then": {
+          "steps": [
+            {
+              "name": "",
+              "module": "core",
+              "action": "condition",
+              "options": {
+                "if": "{{$_POST.terms}}",
+                "then": {
+                  "steps": {
+                    "name": "Gotcha",
+                    "module": "core",
+                    "action": "response",
+                    "options": {
+                      "status": 403,
+                      "data": "You do not have permission to use this form"
+                    }
+                  }
+                }
+              },
+              "outputType": "boolean"
+            },
+            {
+              "name": "email",
+              "module": "core",
+              "action": "setvalue",
+              "options": {
+                "value": "{{$_POST.email.lowercase()}}"
+              },
+              "meta": [],
+              "outputType": "text"
+            },
+            {
+              "name": "validate",
+              "module": "validator",
+              "action": "validate",
+              "options": {
+                "data": [
+                  {
+                    "name": "email",
+                    "value": "{{email}}",
+                    "rules": {
+                      "db:notexists": {
+                        "param": {
+                          "connection": "db",
+                          "table": "user",
+                          "column": "email"
+                        }
+                      }
+                    },
+                    "fieldName": "email"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "member_id",
+              "module": "core",
+              "action": "setvalue",
+              "options": {
+                "value": "{{$_POST.member_id}}"
+              },
+              "meta": [],
+              "outputType": "text"
+            },
+            {
+              "name": "validate_member_id",
+              "module": "validator",
+              "action": "validate",
+              "options": {
+                "data": [
+                  {
+                    "name": "validate_member_id",
+                    "value": "{{$_POST.member_id}}",
+                    "rules": {
+                      "db:notexists": {
+                        "param": {
+                          "connection": "db",
+                          "table": "user",
+                          "column": "member_id"
+                        }
+                      }
+                    },
+                    "fieldName": "member_id"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "code",
+              "module": "core",
+              "action": "setvalue",
+              "options": {
+                "value": "{{email.sha1(email)}}"
+              },
+              "meta": [],
+              "outputType": "text"
+            },
+            {
+              "name": "",
+              "module": "mail",
+              "action": "send",
+              "options": {
+                "instance": "mail",
+                "subject": "Registration Request",
+                "fromName": "CNY Musicians",
+                "fromEmail": "webmaster@cnymusicians.org",
+                "replyTo": "webmaster@cnymusicians.org",
+                "toName": "  ",
+                "toEmail": "{{email}}",
+                "contentType": "html",
+                "body": "Thank you for your request.\nOnline link points to online registration page Please click <a href=\"http://members.cnymusicians.org/register?\nemail={{email}}&code={{code}}\"> here</a> to enter the secure Sign Up\nIf it was not you who made this request, please ignore this email.\nKind Regards, webmaster local 78\n"
+              }
+            }
+          ]
+        },
+        "else": {
+          "steps": [
+            {
+              "action": "setvalue",
+              "module": "core",
+              "name": "errorMessage",
+              "options": {
+                "value": "Invalid registration code."
+              },
+              "outputType": "text",
+              "meta": []
+            },
+            {
+              "action": "response",
+              "module": "core",
+              "name": "errorResponse",
+              "options": {
+                "status": 400,
+                "data": {
+                  "form": {
+                    "staticCode": "Invalid registration code."
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "outputType": "boolean"
+    }
+  }
+}

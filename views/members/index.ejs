@@ -1,0 +1,109 @@
+<!-- Wappler include head-page="layouts/members" fontawesome_5="cdn" bootstrap5="local" is="dmx-app" id="index" appconnect="local" components="{dmxPdfCreator:{},dmxDownload:{}}" -->
+<div class="container-fluid">
+    <div class="row">
+        <section class="members-wrap-bg">
+            <div class="members-wrapper">
+                <div class="col members-wrapper">
+                    <h1 class="text-center text-white">Welcome to the Members Section</h1>
+                    <p class="text-light">Welcome , {{scUserLogedin.data.query.first_name}}, you are logged in.</p>
+                    <div class="members-info-txt">
+                        <ul>
+                            <li>Search Memgers Database</li>
+                            <li>Add your listing to the Referral Service</li>
+                            <li>Update your membership</li>
+                            <li>Download Documents</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-break w-100"></div>
+            </div>
+        </section>
+        <div>
+            <div class="members-cards  card-columns">
+                <div class="card text-center">
+                    <div class="card-header">
+                        <i class="fas fa-file-pdf text-danger fa-lg"></i>&nbsp;&nbsp;&nbsp; PDF Document
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Segue&nbsp;</h5>
+                        <p class="card-text"> <a class="nav-item nav-link text-light" href="/api/members/downloads/downloadSegue"><i class="fas fa-download fa-3x text-warning"></i></a><br></p>
+                        <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+                    </div>
+                    <div class="card-footer text-primary">
+                    </div>
+                </div>
+                <div class="card text-center">
+                    <div class="card-header">
+                        <i class="fas fa-file-pdf text-danger fa-lg"></i>&nbsp;&nbsp;&nbsp; PDF Document
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Members Directory</h5>
+                        <p class="card-text"> <a class="nav-item nav-link text-light" href="/api/members/downloads/downloadDirectory"><i class="fas fa-download fa-3x text-warning"></i></a><br></p>
+
+                    </div>
+                    <div class="card-footer text-muted">
+
+                    </div>
+                </div>
+                <div class="card  text-center">
+                    <div class="card-header">
+                        <i class="fas fa-file-pdf text-danger fa-lg"></i>&nbsp;&nbsp;&nbsp; PDF Document
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">ByLaws</h5>
+                        <p class="card-text"> <a class="nav-item nav-link text-light" href="/api/members/downloads/downloadByLaws"><i class="fas fa-download fa-3x text-warning"></i></a><br></p>
+                        <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+                    </div>
+                    <div class="card-footer text-muted">
+
+                    </div>
+                </div>
+                <div class="card text-center">
+                    <div class="card-header">
+                        <i class="fas fa-file-pdf text-danger fa-lg"></i>&nbsp;&nbsp;&nbsp; PDF Document
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Price List</h5>
+                        <p class="card-text"> <a class="nav-item nav-link text-light" href="/api/members/downloads/downloadPriceList"><i class="fas fa-download fa-3x text-warning"></i></a><br></p>
+                        <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+                    </div>
+                    <div class="card-footer text-muted">
+
+                    </div>
+                </div>
+                <div class="card text-center">
+                    <div class="card-header">
+                        <i class="fas fa-file-pdf text-danger fa-lg"></i>&nbsp;&nbsp;&nbsp; PDF Document
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">General Membership Meeting Minutes</h5>
+                        <p class="card-text"> <a class="nav-item nav-link text-light" href="/api/members/downloads/downloadMeetingMin"><i class="fas fa-download fa-3x text-warning"></i></a><br></p>
+                        <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+                    </div>
+                    <div class="card-footer text-muted">
+
+                    </div>
+                </div>
+                <div class="card  text-center">
+                    <div class="card-header">
+                        <i class="fas fa-file-pdf text-danger fa-lg"></i>&nbsp;&nbsp;&nbsp; PDF Documents
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Contract Forms</h5>
+                        <p class="card-text "><a class="nav-item nav-link" href="/api/members/downloads/downloadL-1"><i class="fas fa-download fa-2x text-warning"><br></i>&nbsp;&nbsp;L 1 Used for local engagements Only<br />
+                                <a class="nav-item nav-link" href="/api/members/downloads/downloadLS-1"> <i class="fas fa-download fa-2x text-warning"><br></i>&nbsp;&nbsp;LS 1 Used for live local single engagements where a pension contribution will be paid to the AFM-EPF.
+                        </p>
+                        <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+                    </div>
+                    <div class="card-footer text-muted">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<meta name="ac:route" content="/members/index">

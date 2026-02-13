@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "options": {
+      "linkedFile": "/views/members/solo.ejs",
+      "linkedForm": "formSoloAudio"
+    },
+    "$_POST": [
+      {
+        "type": "file",
+        "fieldName": "SoloAudio",
+        "options": {
+          "rules": {
+            "upload:maxsize": {
+              "param": "2.5B",
+              "message": "Please select a file of no more than {2} bytes."
+            },
+            "upload:accept": {
+              "param": ".mp3"
+            }
+          }
+        },
+        "name": "SoloAudio",
+        "sub": [
+          {
+            "type": "text",
+            "name": "name"
+          },
+          {
+            "type": "text",
+            "name": "type"
+          },
+          {
+            "type": "number",
+            "name": "size"
+          },
+          {
+            "type": "text",
+            "name": "error"
+          }
+        ],
+        "outputType": "file"
+      }
+    ]
+  },
+  "exec": {
+    "steps": [
+      {
+        "name": "",
+        "module": "auth",
+        "action": "restrict",
+        "options": {
+          "provider": "security",
+          "permissions": [
+            "Member"
+          ],
+          "loginUrl": "/",
+          "forbiddenUrl": "/"
+        }
+      },
+      {
+        "name": "Soloupload",
+        "module": "upload",
+        "action": "upload",
+        "options": {
+          "fields": "{{$_POST.SoloAudio}}",
+          "path": "/public/assets/uploads/solos/audio",
+          "replaceSpace": true,
+          "replaceDiacritics": true,
+          "asciiOnly": true
+        },
+        "meta": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "path",
+            "type": "text"
+          },
+          {
+            "name": "url",
+            "type": "text"
+          },
+          {
+            "name": "type",
+            "type": "text"
+          },
+          {
+            "name": "size",
+            "type": "text"
+          },
+          {
+            "name": "error",
+            "type": "number"
+          }
+        ],
+        "outputType": "file"
+      }
+    ]
+  }
+}

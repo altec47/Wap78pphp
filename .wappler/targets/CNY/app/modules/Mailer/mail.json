@@ -1,0 +1,12 @@
+{
+  "name": "mail",
+  "module": "mail",
+  "action": "setup",
+  "options": {
+    "host": "mail.cnymusicians.org",
+    "port": 465,
+    "username": "webmaster@cnymusicians.org",
+    "password": "ery_wpk2hgd2GVD.kvk",
+    "useSSL": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "bootstrap5": {
+    "basic": {
+      "primary": "#3a506b ",
+      "success": "#599c54",
+      "danger": "#AC4F5C",
+      "info": "#cedced",
+      "warning": "#F7DF77"
+    },
+    "advanced": {}
+  }
+}

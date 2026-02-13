@@ -1,0 +1,46 @@
+<!-- Wappler include head-page="layouts/members" fontawesome_5="cdn" bootstrap5="local" is="dmx-app" id="contact" appConnect="local" components="{dmxValidator:{}}" -->
+<div class="py-5 container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9 w-50">
+            <div class="card shadow-sm">
+                <div class="card-header text-white">
+                    <h2 class="text-center text-primary-emphasis mb-2">Contact Local 78</h2>
+                    <p class="text-center text-primary-emphasis">President: Rob Bridge<br>
+                        Secretary: Joe Carfagno<br>
+                        Phone: (315) 433-9807<br>
+                        Office Hours: Mon-Fri 9:15am - 4:15pm<br>
+
+                    </p>
+                </div>
+                <div class="card-body">
+                    <form is="dmx-serverconnect-form" id="contact_form" method="post" action="/api/members/mailer/contact_mailer" class="needs-validation" dmx-on:success="notifies1.success('Your message has been sent. Thank You');contact_form.reset()">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="first_name" name="first_name" placeholder="First Name" required="" data-msg-required="Please enter your first name">
+                            <label for="first_name">First Name</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="last_name" name="last_name" placeholder="Last Name" required="" data-msg-required="Please enter your last name">
+                            <label for="last_name">Last Name</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input class="form-control" id="phone" name="phone" placeholder="(123) 123-1234" data-rule-pattern="^(?:\([0-9]{3}\)\s?|[0-9]{3}-)[0-9]{3}-[0-9]{4}$" required="" data-msg-pattern="Format:(123) 123-1234">
+                            <label for="phone">Phone Number (123) 222-1234</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Email Address" required="" data-msg-required="Please enter your email address" data-rule-email="true" data-msg-email="Please enter a valid email address">
+                            <label for="email">Email Address</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <textarea class="form-control" id="message" name="message" placeholder="Your Message" style="height: 120px" required="" data-msg-required="Please enter your message"></textarea>
+                            <label for="message">Message</label>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary bg-primary">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<meta name="ac:route" content="/members/contact">

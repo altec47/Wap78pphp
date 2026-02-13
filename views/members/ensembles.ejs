@@ -1,0 +1,178 @@
+<!-- Wappler include head-page="layouts/members" fontawesome_5="cdn" bootstrap5="local" is="dmx-app" id="teachers" appConnect="local" components="{dmxValidator:{},dmxNotifications:{},dmxBootstrap5Modal:{},dmxDropzone:{}}" -->
+<dmx-serverconnect id="scEnsembleAudio" url="/api/members/uploads/audioUpload/audio_upload_ensemble"></dmx-serverconnect>
+<dmx-serverconnect id="serverconnectEnsembe" url="/api/members/uploads/selectEnsemble"></dmx-serverconnect>
+<div class="modal" id="modalEnsembleAudio" is="dmx-bs5-modal" tabindex="-1">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header text-bg-primary">
+                <h5 class="modal-title">Audio FIle mp3 only</h5>
+                <button type="button" class="btn-close bg-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formEnsemAudio" is="dmx-serverconnect-form" method="post" action="/api/members/uploads/audioUpload/audio_upload_ensemble" dmx-on:success="notifies1.success('Form uploaded ');formEnsemAudio.reset()">
+                    <div class="form-group mb-3 row">
+                        <label for="inputEnsembleAudio" class="col-sm-2 col-form-label">Some text</label>
+                        <div class="col-sm-10">
+                            <input id="inputEnsembleAudio" name="inputEnsembleAudio" type="file" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-group mb-3 row">
+                        <div class="col-sm-10">
+                            <button id="btn1" class="btn btn-success text-light" type="submit">Submit&nbsp;</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="modalImageUploadEnsemble" is="dmx-bs5-modal" tabindex="-1">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h5 class="modal-title">Image uploader</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formUploadEnsemble" is="dmx-serverconnect-form" method="post" action="/api/members/uploads/image_upload_ensem" dmx-on:success="notifies1.success('Image has been uploaded')">
+                    <div class="form-group mb-3 row">
+                        <label for="input2" class="col-sm-2 col-form-label">Image upload</label>
+                        <div class="col-sm-10">
+                            <input type="file" class="form-control" id="input2" name="ensembleImage" aria-describedby="input2_help" multiple="true" is="dmx-dropzone" image-max-width="640px" image-max-height="480px" data-rule-maxsize="1MB" accept=".jpeg,.jpg,png">
+                            <small id="input2_help" class="form-text text-muted">Select a recent image of&nbsp; yourself for upload.</small>
+                        </div>
+                    </div>
+                    <div class="form-group mb-3 row">
+                        <div class="col-sm-10">
+                            <button id="btn1_submit" type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<dmx-notifications id="notifies1"></dmx-notifications>
+
+<div class="container-fluid">
+    <div class="row">
+        <section class="ensemble">
+            <div class="col mt-5">
+                <h2 class="text-white text-center">Ensemble Listing</h2>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="inst-wrap">
+                        <p class="text-white lh-lg">To add your listing:<br>
+                            1. Select one category from the drop down menu in which you would like your group to be listed.<br>
+                            2. Enter the information for the contact person.<br>
+                            3. Enter group bio. 100 words or less. Suggestion: include the type of gigs you play - weddings, corporate functions etc.<br>
+                            4. Optional - Enter your web site URL so we can add a link to your site.<br>
+                            5. Upload a recent picture of your group. A picture is REQUIRED for your listing to be posted.<br>
+                            6. Optional - Upload 2-3 min. sound clip.<br>
+                            7. Submit Your Listing</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+<div class="container mb-3">
+    <form id="ensemble_listing" is="dmx-serverconnect-form" method="post" action="/api/members/mailer/ensemble_mailer" dmx-on:success="notifies1.success('Listing Submitted');ensemble_listing.reset()">
+        <div class="row justify-content-center row-cols-6">
+            <div class="col-12 col-md-8 col-lg-8 col-xl-6 mb-5">
+                <div class="row align-items-center">
+                    <div class="col mt-4">
+                        <h5 class="text-center">Ensemble name</h5>
+                        <input type="text" id="inp_ensemble_name" name="ensemble_name" class="form-control" placeholder="Ensemble Name" required="">
+                    </div>
+                    <div class="col mt-4">
+                        <h5 class="text-center">Select Catgeory</h5><select id="selectEnsemble" class="form-select" name="Select Category" required="">
+                            <option value="Category">Select Categorie</option>
+                            <option value="Big Bands">Big Bands</option>
+                            <option value="Bules R&B">Blues R&amp;;B</option>
+                            <option value="Classical">Classical</option>
+                            <option value="Dixieland Jazz">Dixielane Jazz</option>
+                            <option value="Jazz Vocalist">Jazz Vocalist</option>
+                            <option value="Original/Variety">Original/Variety</option>
+                            <option value="Specialty">Specialty</option>
+                            <option value="Top Forty">Top Forty</option>
+                            <option value="World/Ethnic">World/Ethnic</option>
+                            <option value="Musician Contractors">Musician Contractors</option>
+                        </select>
+                    </div>
+
+
+                </div>
+                <div class="row align-items-center mt-4">
+                    <h5 class="text-center">Contact Information</h5>
+                    <div class="col">
+
+                        <input id="inp_first_name" name="first_name" class="form-control" placeholder="First Name" required="">
+                    </div>
+                    <div class="col">
+
+                        <input id="inp_last_name" name="last_name" class="form-control" placeholder="Last Name" required="">
+                    </div>
+                </div>
+                <div class="row align-items-center mt-4">
+                    <div class="col">
+                        <input type="email" id="inp_email" name="email" class="form-control" placeholder="Email" required="" data-rule-email="">
+                    </div>
+                    <div class="col">
+                        <input id="inp_phone" name="phone" class="form-control" placeholder="Phone (123) 123-1234" required="" data-rule-pattern="^(?:\([0-9]{3}\)\s?|[0-9]{3}-)[0-9]{3}-[0-9]{4}$" data-msg-pattern="Format:(123) 123-1234">
+                    </div>
+                </div>
+                <div class="row align-items-center mt-4">
+                    <div class="col">
+                        <h5 class="text-center">Bio - 100 words or less</h5><textarea id="inp_bio" class="form-control" name="Bio" required="" maxlength="900" data-msg-maxlength="Please enter no more than {100} words"></textarea>
+
+                    </div>
+
+                </div>
+                <div class="row align-items-center mt-4">
+                    <div class="col">
+                        <input id="inp_URL" name="URL" type="url" class="form-control" placeholder="Your Website URL ">
+
+                    </div>
+                </div>
+                <div class="row align-items-center mt-4">
+                    <div class="col">
+                        <h5 class="text-center">Upload picture - Required for listing</h5>
+                        <p class="image-upload text-danger">
+
+                            *File type: jpg or png only:&nbsp;&nbsp;&nbsp;
+                            <button id="btnopenModal" class="btn" dmx-on:click="modalImageUploadEnsemble.show()"><i class="fas fa-image text-secondary fa-4x text-warning"></i><br></button>
+                        </p>
+
+                    </div>
+                </div>
+                <div class="row align-items-center mt-4">
+                    <div class="col">
+                        <h5 class="text-center">Audio Upload MP3 (optional)</h5>
+                        <p class="image-upload text-danger">
+
+                            *Optional: audio file:MP3 only;
+                            <button id="btnopenModal1" class="btn" dmx-on:click="modalEnsembleAudio.show();modalEnsembleAudio.formEnsemAudio.reset()"><i class="fas fa-file-audio fa-4x text-secondary"></i><br></button>
+                        </p>
+
+                    </div>
+
+                </div>
+                <div class="row justify-content-start mt-4">
+                    <div class="col d-flex flex-row justify-content-center mb-5">
+                        <button id="register1_submit" class="btn btn-success text-light" type="submit">Submit Listing</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<meta name="ac:route" content="/members/ensembles">

@@ -1,0 +1,103 @@
+{
+  "routes": [
+    {
+      "path": "/api/members/downloads/downloadSegue",
+      "exec": "/api/members/downloadSegue",
+      "name": "Segue Download"
+    },
+    {
+      "path": "/",
+      "page": "index",
+      "routeType": "page",
+      "layout": "main"
+    },
+    {
+      "path": "/admin/index",
+      "page": "admin/index",
+      "layout": "admin"
+    },
+    {
+      "path": "/admin/role",
+      "page": "admin/role",
+      "layout": "admin"
+    },
+    {
+      "path": "/admin/users",
+      "page": "admin/users",
+      "layout": "admin"
+    },
+    {
+      "path": "/terms",
+      "page": "terms",
+      "layout": "main"
+    },
+    {
+      "path": "/members/index",
+      "page": "members/index",
+      "layout": "members",
+      "exec": "/api/security/ismember"
+    },
+    {
+      "path": "/password-reset",
+      "page": "password-reset",
+      "layout": "main",
+      "exec": ""
+    },
+    {
+      "path": "/members/search-members",
+      "page": "members/search-members",
+      "layout": "members"
+    },
+    {
+      "path": "/members/member-update",
+      "page": "members/member-update",
+      "layout": "members"
+    },
+    {
+      "path": "/members/teachers",
+      "page": "members/teachers",
+      "layout": "members"
+    },
+    {
+      "path": "/members/ensembles",
+      "page": "members/ensembles",
+      "layout": "members"
+    },
+    {
+      "path": "/members/Duos",
+      "page": "members/Duos",
+      "layout": "members"
+    },
+    {
+      "path": "/members/solo",
+      "page": "members/solo",
+      "layout": "members"
+    },
+    {
+      "path": "/register",
+      "page": "register",
+      "layout": "main"
+    },
+    {
+      "path": "/logout",
+      "page": "logout",
+      "layout": "main"
+    },
+    {
+      "path": "/members/contact",
+      "page": "members/contact",
+      "layout": "members"
+    }
+  ],
+  "layouts": {
+    "members": {
+      "exec": "/api/security/ismember"
+    },
+    "admin": {
+      "exec": "/api/security/isadmin"
+    },
+    "main": {
+      "exec": ""
+    }
+  }
+}

@@ -1,0 +1,117 @@
+<!-- Wappler include head-page="layouts/members" fontawesome_5="cdn" bootstrap5="local" is="dmx-app" id="memberupdate" appConnect="local" components="{dmxValidator:{}}" -->
+<dmx-serverconnect id="scUpdateDetails" url="/api/members/userUpdateDetails"></dmx-serverconnect>
+<dmx-serverconnect id="scUserDetails" url="/api/members/userDetails"></dmx-serverconnect>
+<div class="container-fluid mb-5 bg-body-tertiary">
+    <header>
+        <div class="row">
+            <div class="col">
+                <div class="card">
+                    <div class="card-body ms-5 me-5">
+                        <h3 class="card-title pt-3 pb-3 ps-3 pe-3 style6 text-center">Membership Update</h3>
+                        <p class="card-text text-center">Please keep your membership information up-to-date</p>
+                        <form id="UpdateMembers" is="dmx-serverconnect-form" action="/api/members/userUpdateDetails" method="post" dmx-on:success="notifies1.success('User information has been updated');scUserDetails.load({})">
+                            <input id="inp_user_id" name="text1" type="hidden" class="form-control" dmx-bind:value="scUserDetails.data.identity">
+                            <div class="row justify-content-center bg-body-tertiary">
+
+                                <div class="col-12 col-md-8 col-lg-8 col-xl-6 text-bg-light">
+                                    <div class="row align-items-center">
+                                        <div class="col mt-4">
+                                            <h6>First Name</h6>
+                                            <input type="text" id="inp_first_name" name="first_name" class="form-control" placeholder="First Name" dmx-bind:value="scUserDetails.data.query[0].first_name">
+                                        </div>
+                                        <div class="col mt-4">
+                                            <h6>Last Name</h6>
+                                            <input type="text" id="inp_last_name" name="last_name" class="form-control" placeholder="Last Name" dmx-bind:value="scUserDetails.data.query[0].last_name">
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center mt-4">
+                                        <div class="col">
+                                            <h6>Email</h6>
+                                            <input type="email" id="inp_email" name="email" class="form-control" placeholder="Email" data-rule-email="" dmx-bind:value="scUserDetails.data.query[0].email">
+                                        </div>
+                                        <div class="col">
+                                            <h6>Address</h6>
+                                            <input id="inp_address" name="address" class="form-control" placeholder="Address" dmx-bind:value="scUserDetails.data.query[0].address">
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center mt-4">
+                                        <div class="col">
+                                            <h6>City</h6>
+                                            <input id="inp_city" name="city" class="form-control" placeholder="City" dmx-bind:value="scUserDetails.data.query[0].city">
+                                        </div>
+                                        <div class="col">
+                                            <h6>State</h6>
+                                            <input id="inp_state" name="state" class="form-control" placeholder="State" dmx-bind:value="scUserDetails.data.query[0].state">
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center mt-4">
+                                        <div class="col">
+                                            <h6>Postal Code</h6>
+                                            <input id="inp_postal_code" name="postal_code" class="form-control" placeholder="Postal Code" dmx-bind:value="scUserDetails.data.query[0].postal_code">
+                                        </div>
+                                        <div class="col">
+                                            <h6>Home Phone</h6>
+                                            <input id="inp_home_phone" name="home_phone" class="form-control" placeholder="Home Phone" dmx-bind:value="scUserDetails.data.query[0].home_phone">
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center mt-4">
+                                        <div class="col">
+                                            <h6>Cell Phone</h6>
+                                            <input id="inp_cell_phone" name="cell_phone" class="form-control" placeholder="Cell Phone" dmx-bind:value="scUserDetails.data.query[0].cell_phone">
+                                        </div>
+                                        <div class="col">
+                                            <h6>Web Address</h6>
+                                            <input id="inp_URL" name="URL" class="form-control" placeholder="URL" type="url" data-rule-url="" dmx-bind:value="scUserDetails.data.query[0].URL">
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center mt-4">
+                                        <div class="col">
+                                            <h6>Instrument</h6>
+                                            <input id="inp_instrument" name="instrument" class="form-control" placeholder="Instrument" type="tel" dmx-bind:value="scUserDetails.data.query[0].instrument">
+                                        </div>
+
+                                    </div>
+                                    <div class="row align-items-center mt-4">
+                                        <div class="col">
+                                            <h6>Password</h6>
+                                            <div class="input-group mb-4">
+                                                <input dmx-bind:type="var_passwordtoggle.value" name="Password" id="Password" class="form-control" placeholder="Password" dmx-bind:value="scUpdateDetails.data.
+                                                hashPassword">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text" dmx-on:click="var_passwordtoggle.setValue('text')" dmx-show="var_passwordtoggle.value == 'password'">
+                                                        <i class="fa fa-eye"></i>
+                                                    </span>
+                                                    <span class="input-group-text" dmx-on:click="var_passwordtoggle.setValue('password')" dmx-show="var_passwordtoggle.value == 'text'">
+                                                        <i class="fa fa-eye-slash"></i>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <!--<input id="inp_password" name="Passowrd" type="password" class="form-control" placeholder="Password" dmx-bind:value="scUpdateDetails.data.hashPassword">-->
+                                        </div>
+                                        <div class="col">
+                                            <h6>Confirm</h6>
+                                            <input id="inp_confirmPassword" name="ConfrimPassword" type="password" class="form-control" placeholder="Confirm Password" data-rule-equalto="Password">
+                                        </div>
+
+                                    </div>
+                                    <div class="row justify-content-start mt-4">
+                                        <div class="col">
+                                            <div class="form-check">
+                                                <label class="form-check-label">
+                                                    <input type="checkbox" class="form-check-input">
+                                                    I Read and Accept <a href="#">Terms and Conditions</a>
+                                                </label>
+                                            </div>
+                                            <button id="register1_submit" class="btn  text-bg-success" type="submit">Update</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+</div>
+<meta name="ac:route" content="/members/member-update">

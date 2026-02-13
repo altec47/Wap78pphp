@@ -1,0 +1,134 @@
+<!-- Wappler include head-page="layouts/members" fontawesome_5="cdn" bootstrap5="local" is="dmx-app" id="teachers" appConnect="local" components="{dmxValidator:{},dmxNotifications:{},dmxBootstrap5Modal:{},dmxDropzone:{},dmxTyped:{}}" -->
+<div class="modal fade" id="modalImageUpload" is="dmx-bs5-modal" tabindex="-1">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h5 class="modal-title">Image uploader</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formUpload" is="dmx-serverconnect-form" method="post" action="/api/members/uploads/image_upload" dmx-on:success="notifies1.success('Image has been uploaded')">
+                    <div class="form-group mb-3 row">
+                        <label for="input2" class="col-sm-2 col-form-label">Image upload</label>
+                        <div class="col-sm-10">
+                            <input type="file" class="form-control" id="input2" name="InsturctorImage" aria-describedby="input2_help" multiple="true" is="dmx-dropzone" data-rule-maxsize="1MB" accept=".jpeg,.jpg,.png">
+                            <small id="input2_help" class="form-text text-muted">Select a recent image of yourself for upload.</small>
+                        </div>
+                    </div>
+                    <div class="form-group mb-3 row">
+                        <div class="col-sm-10">
+                            <button id="btn1_submit" type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<dmx-notifications id="notifies1"></dmx-notifications>
+<dmx-serverconnect id="serverconnect1" url="/api/members/uploads/selectStudentLever"></dmx-serverconnect>
+<div class="container-fluid">
+    <div class="row">
+        <section class="instructor">
+            <div class="col mt-5">
+                <h1 class="text-white text-center">Add Instructor Listing</h1>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <h6 class="inst-txt text-white text-center" />Share your talents and connect with new students <br> add your listing to our instructor directory</h6>
+                    <div class="inst-wrap">
+                        <p class="text-white lh-lg">To add your listing:<br>
+                            1. Instrument You Teach – Let students know what you specialize in.<br>
+                            2. Student Level – Select all that apply<br>
+                            3. Contact Information – So students can reach you directly.<br>
+                            4. Biography – Share your experience, teaching style, and background.<br>
+                            5. Website URL – (Optional) Link to your personal or professional site.<br>
+                            6. Upload a Recent Picture – <b class="text-danger">Required for all listings.</b><br>
+                            7. Submit Your Listing – Once submitted, your profile will appear in our searchable instructor directory.<br>
+                            Help students find the right teacher—start your listing today! 🎶</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+<div class="container mb-3 bg-light">
+    <form id="instructor_listing" is="dmx-serverconnect-form" method="post" action="/api/members/mailer/Instructor_mailer" dmx-on:success="notifies1.success('You listing has been submitted');instructor_listing.reset()">
+        <div class="row justify-content-center mb-5">
+            <div class="col-12 col-md-8 col-lg-8 col-xl-6 mb-5">
+                <div class="row align-items-center">
+                    <div class="col mt-4">
+                        <h5 class="text-center">Instrument(s)</h5>
+                        <input type="text" id="inp_instrument" name="Instrument" class="form-control" placeholder="instrument">
+                    </div>
+
+                </div>
+                <div class="col mt-4">
+                    <h5 class="text-center">Select Student Level</h5>
+                    <select id="selectStudentLevel" name="StudentLevel" class="form-select" required>
+                        <div is="dmx-repeat" id="level_options" dmx-bind:repeat="serverconnect1.data.levels">
+                        </div>
+                        <option value="Choose a level">Choose a level...</option>
+                        <option value="beginner">beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+                <div class="row align-items-center mt-4">
+                    <h5 class="text-center">Contact Information</h5>
+                    <div class="col">
+
+                        <input id="inp_first_name" name="first_name" class="form-control" placeholder="First Name" required="">
+                    </div>
+                    <div class="col">
+
+                        <input id="inp_last_name" name="last_name" class="form-control" placeholder="Last Name" required="">
+                    </div>
+                </div>
+                <div class="row align-items-center mt-4">
+                    <div class="col">
+                        <input type="email" id="inp_email" name="email" class="form-control" placeholder="Email" required="" data-rule-email="">
+                    </div>
+                    <div class="col">
+                        <input id="inp_phone" name="phone" class="form-control" placeholder="Phone (123) 123-1234" required="" data-rule-pattern="^(?:\([0-9]{3}\)\s?|[0-9]{3}-)[0-9]{3}-[0-9]{4}$" data-msg-pattern="Format:(123) 123-1234">
+
+                    </div>
+                </div>
+                <div class="row align-items-center mt-4">
+                    <div class="col">
+                        <h5 class="text-center">Bio - 100 words or less</h5><textarea id="inp_bio" class="form-control" name="Bio" required="" maxlength="900" data-msg-maxlength="Please enter no more than {0} words"></textarea>
+
+                    </div>
+
+                </div>
+                <div class="row align-items-center mt-4">
+                    <div class="col">
+                        <input id="inp_URL" name="URL" type="url" class="form-control" placeholder="Your Website URL ">
+
+                    </div>
+                </div>
+                <div class="row align-items-center mt-4">
+                    <div class="col">
+                        <h5 class="text-center">Upload picture. Required for listing</h5>
+                        <p class="image-upload text-danger">
+
+                            *File type: jpg or png only:&nbsp;&nbsp;&nbsp;
+                            <button id="btnopenModal" class="btn" dmx-on:click="modalImageUpload.show()"><i class="fas fa-image text-secondary fa-4x text-warning"></i><br></button>
+                        </p>
+
+                    </div>
+                </div>
+                <div class="row justify-content-start mt-4">
+                    <div class="col d-flex flex-row justify-content-center">
+                        <button id="register1_submit" class="btn mt-0 btn-success text-light" type="submit">Submit Listing</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<meta name="ac:route" content="/members/teachers">

@@ -1,0 +1,143 @@
+[
+  {
+    "name": "",
+    "module": "core",
+    "action": "condition",
+    "options": {
+      "if": "{{identity}}"
+    },
+    "outputType": "boolean"
+  },
+  {
+    "name": "query",
+    "module": "dbconnector",
+    "action": "single",
+    "options": {
+      "connection": "db",
+      "sql": {
+        "type": "SELECT",
+        "columns": [
+          {
+            "table": "user",
+            "column": "*"
+          }
+        ],
+        "params": [
+          {
+            "operator": "equal",
+            "type": "expression",
+            "name": ":P1",
+            "value": "{{identity}}",
+            "test": ""
+          }
+        ],
+        "table": {
+          "name": "user"
+        },
+        "primary": "user_id",
+        "joins": [],
+        "wheres": {
+          "condition": "AND",
+          "rules": [
+            {
+              "id": "user.user_id",
+              "field": "user.user_id",
+              "type": "double",
+              "operator": "equal",
+              "value": "{{identity}}",
+              "data": {
+                "table": "user",
+                "column": "user_id",
+                "type": "number",
+                "columnObj": {
+                  "type": "increments",
+                  "primary": true,
+                  "unique": false,
+                  "nullable": false,
+                  "name": "user_id"
+                }
+              },
+              "operation": "=",
+              "table": "user"
+            }
+          ],
+          "conditional": null,
+          "valid": true
+        },
+        "query": "select * from `user` where `user`.`user_id` = ?"
+      }
+    },
+    "output": true,
+    "meta": [
+      {
+        "type": "number",
+        "name": "user_id"
+      },
+      {
+        "type": "text",
+        "name": "first_name"
+      },
+      {
+        "type": "text",
+        "name": "last_name"
+      },
+      {
+        "type": "text",
+        "name": "member_id"
+      },
+      {
+        "type": "text",
+        "name": "password"
+      },
+      {
+        "type": "text",
+        "name": "email"
+      },
+      {
+        "type": "text",
+        "name": "address"
+      },
+      {
+        "type": "text",
+        "name": "city"
+      },
+      {
+        "type": "text",
+        "name": "state"
+      },
+      {
+        "type": "text",
+        "name": "postal_code"
+      },
+      {
+        "type": "text",
+        "name": "home_phone"
+      },
+      {
+        "type": "text",
+        "name": "cell_phone"
+      },
+      {
+        "type": "text",
+        "name": "URL"
+      },
+      {
+        "type": "text",
+        "name": "instrument"
+      },
+      {
+        "type": "text",
+        "name": "salt"
+      },
+      {
+        "type": "datetime",
+        "name": "validated"
+      },
+      {
+        "type": "datetime",
+        "name": "date_registered"
+      }
+    ],
+    "outputType": "object"
+  }
+]

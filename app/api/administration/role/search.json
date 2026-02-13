@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "$_GET": [
+      {
+        "type": "text",
+        "name": "sort"
+      },
+      {
+        "type": "text",
+        "name": "dir"
+      },
+      {
+        "type": "text",
+        "name": "filter"
+      }
+    ]
+  },
+  "exec": {
+    "steps": [
+      {
+        "name": "",
+        "module": "auth",
+        "action": "restrict",
+        "options": {
+          "provider": "security",
+          "permissions": [
+            "Administrator"
+          ],
+          "loginUrl": "/",
+          "forbiddenUrl": "/"
+        }
+      },
+      {
+        "name": "query",
+        "module": "dbconnector",
+        "action": "select",
+        "options": {
+          "connection": "db",
+          "sql": {
+            "type": "SELECT",
+            "columns": [
+              {
+                "table": "role",
+                "column": "user_id"
+              },
+              {
+                "table": "role",
+                "column": "role"
+              }
+            ],
+            "params": [],
+            "table": {
+              "name": "role"
+            },
+            "primary": "role_id",
+            "joins": [],
+            "query": "select `user_id`, `role` from `role`"
+          }
+        },
+        "output": true,
+        "meta": [
+          {
+            "type": "text",
+            "name": "user_id"
+          },
+          {
+            "type": "text",
+            "name": "role"
+          }
+        ],
+        "outputType": "array"
+      }
+    ]
+  }
+}

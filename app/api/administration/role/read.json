@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "$_GET": [
+      {
+        "type": "text",
+        "name": "role_id"
+      }
+    ]
+  },
+  "exec": {
+    "steps": [
+      {
+        "name": "",
+        "module": "auth",
+        "action": "restrict",
+        "options": {
+          "provider": "security",
+          "permissions": [
+            "Administrator"
+          ],
+          "loginUrl": "/",
+          "forbiddenUrl": "/"
+        }
+      },
+      {
+        "name": "query",
+        "module": "dbconnector",
+        "action": "single",
+        "options": {
+          "connection": "db",
+          "sql": {
+            "type": "SELECT",
+            "columns": [
+              {
+                "table": "role",
+                "column": "role_id"
+              },
+              {
+                "table": "role",
+                "column": "user_id"
+              },
+              {
+                "table": "role",
+                "column": "role"
+              }
+            ],
+            "params": [
+              {
+                "operator": "equal",
+                "type": "expression",
+                "name": ":P1",
+                "value": "{{$_GET.role_id}}",
+                "test": ""
+              }
+            ],
+            "table": {
+              "name": "role"
+            },
+            "primary": "role_id",
+            "joins": [],
+            "query": "select `role_id`, `user_id`, `role` from `role` where `role`.`role_id` = ?",
+            "wheres": {
+              "condition": "AND",
+              "rules": [
+                {
+                  "id": "role.role_id",
+                  "field": "role.role_id",
+                  "type": "double",
+                  "operator": "equal",
+                  "value": "{{$_GET.role_id}}",
+                  "data": {
+                    "table": "role",
+                    "column": "role_id",
+                    "type": "number",
+                    "columnObj": {
+                      "type": "increments",
+                      "primary": true,
+                      "unique": false,
+                      "nullable": false,
+                      "name": "role_id"
+                    }
+                  },
+                  "operation": "="
+                }
+              ],
+              "conditional": null,
+              "valid": true
+            }
+          }
+        },
+        "output": true,
+        "meta": [
+          {
+            "type": "number",
+            "name": "role_id"
+          },
+          {
+            "type": "text",
+            "name": "user_id"
+          },
+          {
+            "type": "text",
+            "name": "role"
+          }
+        ],
+        "outputType": "object",
+        "collapsed": true
+      }
+    ]
+  }
+}

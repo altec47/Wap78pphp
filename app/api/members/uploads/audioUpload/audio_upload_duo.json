@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "options": {
+      "linkedFile": "/views/members/Duos.ejs",
+      "linkedForm": "formDuoAudio"
+    },
+    "$_POST": [
+      {
+        "type": "file",
+        "fieldName": "inputDuoAudio",
+        "options": {
+          "rules": {
+            "upload:maxsize": {
+              "param": "2.5B",
+              "message": "Please select a file of no more than {2.5} bytes."
+            },
+            "upload:accept": {
+              "param": ".mp3"
+            }
+          }
+        },
+        "name": "inputDuoAudio",
+        "sub": [
+          {
+            "type": "text",
+            "name": "name"
+          },
+          {
+            "type": "text",
+            "name": "type"
+          },
+          {
+            "type": "number",
+            "name": "size"
+          },
+          {
+            "type": "text",
+            "name": "error"
+          }
+        ],
+        "outputType": "file"
+      }
+    ]
+  },
+  "exec": {
+    "steps": [
+      {
+        "name": "",
+        "module": "auth",
+        "action": "restrict",
+        "options": {
+          "provider": "security",
+          "permissions": [
+            "Member"
+          ],
+          "loginUrl": "/",
+          "forbiddenUrl": "/"
+        }
+      },
+      {
+        "name": "duoUpload",
+        "module": "upload",
+        "action": "upload",
+        "options": {
+          "fields": "{{$_POST.inputDuoAudio}}",
+          "path": "/public/assets/uploads/duos/audio",
+          "replaceSpace": true,
+          "replaceDiacritics": true,
+          "asciiOnly": true
+        },
+        "meta": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "path",
+            "type": "text"
+          },
+          {
+            "name": "url",
+            "type": "text"
+          },
+          {
+            "name": "type",
+            "type": "text"
+          },
+          {
+            "name": "size",
+            "type": "text"
+          },
+          {
+            "name": "error",
+            "type": "number"
+          }
+        ],
+        "outputType": "file"
+      }
+    ]
+  }
+}

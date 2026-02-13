@@ -1,0 +1,107 @@
+<!-- Wappler include head-page="layouts/main" fontawesome_5="cdn" is="dmx-app" id="member-update" appConnect="local" bootstrap5="local" components="{dmxServerConnectForm:{}}" -->
+<div class="container py-4">
+  <h2 class="mb-4">Update Member Info</h2>
+  <form is="dmx-serverconnect-form" id="form_user_update" method="post" action="/api/members/userUpdateDetails" dmx-on:click="form_user_update.reset()">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="form-group mb-3">
+          <label for="first_name" class="form-label">First Name</label>
+          <input type="text" class="form-control" id="first_name" name="first_name">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group mb-3">
+          <label for="last_name" class="form-label">Last Name</label>
+          <input type="text" class="form-control" id="last_name" name="last_name">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control" id="email" name="email">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group mb-3">
+          <label for="address" class="form-label">Address</label>
+          <input type="text" class="form-control" id="address" name="address">
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="form-group mb-3">
+          <label for="city" class="form-label">City</label>
+          <input type="text" class="form-control" id="city" name="city">
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="form-group mb-3">
+          <label for="state" class="form-label">State</label>
+          <input type="text" class="form-control" id="state" name="state">
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="form-group mb-3">
+          <label for="postal_code" class="form-label">Postal Code</label>
+          <input type="text" class="form-control" id="postal_code" name="postal_code">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group mb-3">
+          <label for="home_phone" class="form-label">Home Phone</label>
+          <input type="text" class="form-control" id="home_phone" name="home_phone">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group mb-3">
+          <label for="cell_phone" class="form-label">Cell Phone</label>
+          <input type="text" class="form-control" id="cell_phone" name="cell_phone">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group mb-3">
+          <label for="URL" class="form-label">Website URL</label>
+          <input type="url" class="form-control" id="URL" name="URL">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group mb-3">
+          <label for="instrument" class="form-label">Instrument</label>
+          <input type="text" class="form-control" id="instrument" name="instrument">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group mb-3">
+          <label for="user_id" class="form-label">User ID</label>
+          <input type="text" class="form-control" id="user_id" name="user_id">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" name="password">
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="form-group mb-3">
+          <label for="member_id" class="form-label">Member ID</label>
+          <input type="text" class="form-control" id="member_id" name="member_id">
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="form-group mb-3">
+          <label for="group" class="form-label">Group</label>
+          <input type="number" class="form-control" id="group" name="group">
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="form-group mb-3">
+          <label for="date_registered" class="form-label">Date Registered</label>
+          <input type="datetime-local" class="form-control" id="date_registered" name="date_registered">
+        </div>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary">Update Info</button>
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,263 @@
+{
+  "meta": {
+    "$_POST": [
+      {
+        "type": "text",
+        "name": "first_name"
+      },
+      {
+        "type": "text",
+        "name": "last_name"
+      },
+      {
+        "type": "text",
+        "name": "member_id"
+      },
+      {
+        "type": "text",
+        "name": "email"
+      },
+      {
+        "type": "text",
+        "name": "address"
+      },
+      {
+        "type": "text",
+        "name": "city"
+      },
+      {
+        "type": "text",
+        "name": "state"
+      },
+      {
+        "type": "text",
+        "name": "postal_code"
+      },
+      {
+        "type": "text",
+        "name": "home_phone"
+      },
+      {
+        "type": "text",
+        "name": "cell_phone"
+      },
+      {
+        "type": "text",
+        "name": "URL"
+      },
+      {
+        "type": "text",
+        "name": "instrument"
+      }
+    ]
+  },
+  "exec": {
+    "steps": [
+      {
+        "name": "email",
+        "module": "core",
+        "action": "setvalue",
+        "options": {
+          "value": "{{$_POST.email.uppercase()}}"
+        },
+        "meta": [],
+        "outputType": "text"
+      },
+      {
+        "name": "validate",
+        "module": "validator",
+        "action": "validate",
+        "options": {
+          "data": [
+            {
+              "name": "email",
+              "value": "{{email}}",
+              "rules": {
+                "db:notexists": {
+                  "param": {
+                    "connection": "db",
+                    "table": "user",
+                    "column": "email"
+                  }
+                }
+              },
+              "fieldName": "email"
+            }
+          ]
+        }
+      },
+      {
+        "name": "insertUser",
+        "module": "dbupdater",
+        "action": "insert",
+        "options": {
+          "connection": "db",
+          "sql": {
+            "type": "insert",
+            "values": [
+              {
+                "table": "user",
+                "column": "first_name",
+                "type": "text",
+                "value": "{{$_POST.first_name}}"
+              },
+              {
+                "table": "user",
+                "column": "last_name",
+                "type": "text",
+                "value": "{{$_POST.last_name}}"
+              },
+              {
+                "table": "user",
+                "column": "member_id",
+                "type": "text",
+                "value": "{{$_POST.member_id}}"
+              },
+              {
+                "table": "user",
+                "column": "email",
+                "type": "text",
+                "value": "{{$_POST.email}}"
+              },
+              {
+                "table": "user",
+                "column": "address",
+                "type": "text",
+                "value": "{{$_POST.address}}"
+              },
+              {
+                "table": "user",
+                "column": "city",
+                "type": "text",
+                "value": "{{$_POST.city}}"
+              },
+              {
+                "table": "user",
+                "column": "state",
+                "type": "text",
+                "value": "{{$_POST.state}}"
+              },
+              {
+                "table": "user",
+                "column": "postal_code",
+                "type": "text",
+                "value": "{{$_POST.postal_code}}"
+              },
+              {
+                "table": "user",
+                "column": "home_phone",
+                "type": "text",
+                "value": "{{$_POST.home_phone}}"
+              },
+              {
+                "table": "user",
+                "column": "cell_phone",
+                "type": "text",
+                "value": "{{$_POST.cell_phone}}"
+              },
+              {
+                "table": "user",
+                "column": "URL",
+                "type": "text",
+                "value": "{{$_POST.URL}}"
+              },
+              {
+                "table": "user",
+                "column": "instrument",
+                "type": "text",
+                "value": "{{$_POST.instrument}}"
+              }
+            ],
+            "table": "user",
+            "returning": "user_id",
+            "query": "insert into `user` (`URL`, `address`, `cell_phone`, `city`, `email`, `first_name`, `home_phone`, `instrument`, `last_name`, `member_id`, `postal_code`, `state`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "params": [
+              {
+                "name": ":P1",
+                "type": "expression",
+                "value": "{{$_POST.first_name}}",
+                "test": ""
+              },
+              {
+                "name": ":P2",
+                "type": "expression",
+                "value": "{{$_POST.last_name}}",
+                "test": ""
+              },
+              {
+                "name": ":P3",
+                "type": "expression",
+                "value": "{{$_POST.member_id}}",
+                "test": ""
+              },
+              {
+                "name": ":P4",
+                "type": "expression",
+                "value": "{{$_POST.email}}",
+                "test": ""
+              },
+              {
+                "name": ":P5",
+                "type": "expression",
+                "value": "{{$_POST.address}}",
+                "test": ""
+              },
+              {
+                "name": ":P6",
+                "type": "expression",
+                "value": "{{$_POST.city}}",
+                "test": ""
+              },
+              {
+                "name": ":P7",
+                "type": "expression",
+                "value": "{{$_POST.state}}",
+                "test": ""
+              },
+              {
+                "name": ":P8",
+                "type": "expression",
+                "value": "{{$_POST.postal_code}}",
+                "test": ""
+              },
+              {
+                "name": ":P9",
+                "type": "expression",
+                "value": "{{$_POST.home_phone}}",
+                "test": ""
+              },
+              {
+                "name": ":P10",
+                "type": "expression",
+                "value": "{{$_POST.cell_phone}}",
+                "test": ""
+              },
+              {
+                "name": ":P11",
+                "type": "expression",
+                "value": "{{$_POST.URL}}",
+                "test": ""
+              },
+              {
+                "name": ":P12",
+                "type": "expression",
+                "value": "{{$_POST.instrument}}",
+                "test": ""
+              }
+            ]
+          }
+        },
+        "meta": [
+          {
+            "name": "identity",
+            "type": "text"
+          },
+          {
+            "name": "affected",
+            "type": "number"
+          }
+        ]
+      }
+    ]
+  }
+}

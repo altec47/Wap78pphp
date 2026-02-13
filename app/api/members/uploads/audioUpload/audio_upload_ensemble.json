@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "options": {
+      "linkedFile": "/views/members/ensembles.ejs",
+      "linkedForm": "formEnsemAudio"
+    },
+    "$_POST": [
+      {
+        "type": "file",
+        "fieldName": "inputEnsembleAudio",
+        "options": {
+          "rules": {
+            "upload:accept": {
+              "param": ".mp3"
+            },
+            "upload:maxsize": {
+              "param": "2.5B",
+              "message": "Please select a file of no more than {2.5} bytes."
+            }
+          }
+        },
+        "name": "inputEnsembleAudio",
+        "sub": [
+          {
+            "type": "text",
+            "name": "name"
+          },
+          {
+            "type": "text",
+            "name": "type"
+          },
+          {
+            "type": "number",
+            "name": "size"
+          },
+          {
+            "type": "text",
+            "name": "error"
+          }
+        ],
+        "outputType": "file"
+      }
+    ]
+  },
+  "exec": {
+    "steps": [
+      {
+        "name": "",
+        "module": "auth",
+        "action": "restrict",
+        "options": {
+          "provider": "security",
+          "permissions": [
+            "Member"
+          ],
+          "loginUrl": "/",
+          "forbiddenUrl": "/"
+        }
+      },
+      {
+        "name": "ensembleUpload",
+        "module": "upload",
+        "action": "upload",
+        "options": {
+          "fields": "{{$_POST.inputEnsembleAudio}}",
+          "path": "/public/assets/uploads/ensembles/audio",
+          "replaceSpace": true,
+          "replaceDiacritics": true,
+          "asciiOnly": true
+        },
+        "meta": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "path",
+            "type": "text"
+          },
+          {
+            "name": "url",
+            "type": "text"
+          },
+          {
+            "name": "type",
+            "type": "text"
+          },
+          {
+            "name": "size",
+            "type": "text"
+          },
+          {
+            "name": "error",
+            "type": "number"
+          }
+        ],
+        "outputType": "file"
+      }
+    ]
+  }
+}

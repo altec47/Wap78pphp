@@ -1,0 +1,746 @@
+{
+  "meta": {
+    "$_POST": [
+      {
+        "type": "text",
+        "fieldName": "first_name",
+        "options": {
+          "rules": {
+            "core:required": {}
+          }
+        },
+        "name": "first_name"
+      },
+      {
+        "type": "text",
+        "fieldName": "last_name",
+        "options": {
+          "rules": {
+            "core:required": {}
+          }
+        },
+        "name": "last_name"
+      },
+      {
+        "type": "text",
+        "fieldName": "member_id",
+        "options": {
+          "rules": {
+            "core:required": {}
+          }
+        },
+        "name": "member_id"
+      },
+      {
+        "type": "text",
+        "fieldName": "email",
+        "options": {
+          "rules": {
+            "core:required": {},
+            "core:email": {}
+          }
+        },
+        "name": "email"
+      },
+      {
+        "type": "number",
+        "fieldName": "group",
+        "multiple": true,
+        "options": {
+          "rules": {
+            "core:required": {}
+          }
+        },
+        "name": "group"
+      },
+      {
+        "type": "number",
+        "fieldName": "user_id",
+        "options": {
+          "rules": {
+            "core:required": {}
+          }
+        },
+        "name": "user_id"
+      },
+      {
+        "type": "text",
+        "fieldName": "address",
+        "name": "address"
+      },
+      {
+        "type": "text",
+        "fieldName": "city",
+        "name": "city"
+      },
+      {
+        "type": "text",
+        "fieldName": "state",
+        "name": "state"
+      },
+      {
+        "type": "text",
+        "fieldName": "postal_code",
+        "name": "postal_code"
+      },
+      {
+        "type": "text",
+        "fieldName": "home_phone",
+        "name": "home_phone"
+      },
+      {
+        "type": "text",
+        "fieldName": "cell_phone",
+        "name": "cell_phone"
+      },
+      {
+        "type": "text",
+        "fieldName": "URL",
+        "name": "URL"
+      },
+      {
+        "type": "text",
+        "fieldName": "instrument",
+        "name": "instrument"
+      },
+      {
+        "type": "date",
+        "fieldName": "date_registered",
+        "name": "date_registered"
+      },
+      {
+        "type": "text",
+        "name": "password"
+      }
+    ]
+  },
+  "exec": {
+    "steps": [
+      {
+        "name": "",
+        "module": "auth",
+        "action": "restrict",
+        "options": {
+          "provider": "security",
+          "permissions": [
+            "Administrator"
+          ],
+          "loginUrl": "/",
+          "forbiddenUrl": "/"
+        }
+      },
+      {
+        "name": "email",
+        "module": "core",
+        "action": "setvalue",
+        "options": {
+          "value": "{{$_POST.email.lowercase()}}"
+        },
+        "meta": [],
+        "outputType": "text"
+      },
+      {
+        "name": "queryUser",
+        "module": "dbconnector",
+        "action": "single",
+        "options": {
+          "connection": "db",
+          "sql": {
+            "type": "SELECT",
+            "columns": [
+              {
+                "table": "user",
+                "column": "email"
+              }
+            ],
+            "params": [
+              {
+                "operator": "equal",
+                "type": "expression",
+                "name": ":P1",
+                "value": "{{$_POST.user_id}}",
+                "test": ""
+              }
+            ],
+            "table": {
+              "name": "user"
+            },
+            "primary": "user_id",
+            "joins": [],
+            "wheres": {
+              "condition": "AND",
+              "rules": [
+                {
+                  "id": "user.user_id",
+                  "field": "user.user_id",
+                  "type": "double",
+                  "operator": "equal",
+                  "value": "{{$_POST.user_id}}",
+                  "data": {
+                    "table": "user",
+                    "column": "user_id",
+                    "type": "number",
+                    "columnObj": {
+                      "type": "increments",
+                      "primary": true,
+                      "unique": false,
+                      "nullable": false,
+                      "name": "user_id"
+                    }
+                  },
+                  "operation": "=",
+                  "table": "user"
+                }
+              ],
+              "conditional": null,
+              "valid": true
+            },
+            "query": "select `email` from `user` where `user`.`user_id` = ?"
+          }
+        },
+        "output": true,
+        "meta": [
+          {
+            "type": "text",
+            "name": "email"
+          }
+        ],
+        "outputType": "object"
+      },
+      {
+        "name": "",
+        "module": "core",
+        "action": "condition",
+        "options": {
+          "if": "{{queryUser.email!=email}}",
+          "then": {
+            "steps": {
+              "name": "updateUser",
+              "module": "dbupdater",
+              "action": "update",
+              "options": {
+                "connection": "db",
+                "sql": {
+                  "type": "update",
+                  "values": [
+                    {
+                      "table": "user",
+                      "column": "first_name",
+                      "type": "text",
+                      "value": "{{$_POST.first_name}}"
+                    },
+                    {
+                      "table": "user",
+                      "column": "last_name",
+                      "type": "text",
+                      "value": "{{$_POST.last_name}}"
+                    },
+                    {
+                      "table": "user",
+                      "column": "member_id",
+                      "type": "text",
+                      "value": "{{$_POST.member_id}}"
+                    },
+                    {
+                      "table": "user",
+                      "column": "email",
+                      "type": "text",
+                      "value": "{{$_POST.email}}"
+                    },
+                    {
+                      "table": "user",
+                      "column": "address",
+                      "type": "text",
+                      "value": "{{$_POST.address}}"
+                    },
+                    {
+                      "table": "user",
+                      "column": "city",
+                      "type": "text",
+                      "value": "{{$_POST.city}}"
+                    },
+                    {
+                      "table": "user",
+                      "column": "state",
+                      "type": "text",
+                      "value": "{{$_POST.state}}"
+                    },
+                    {
+                      "table": "user",
+                      "column": "postal_code",
+                      "type": "text",
+                      "value": "{{$_POST.postal_code}}"
+                    },
+                    {
+                      "table": "user",
+                      "column": "home_phone",
+                      "type": "text",
+                      "value": "{{$_POST.home_phone}}"
+                    },
+                    {
+                      "table": "user",
+                      "column": "cell_phone",
+                      "type": "text",
+                      "value": "{{$_POST.cell_phone}}"
+                    },
+                    {
+                      "table": "user",
+                      "column": "URL",
+                      "type": "text",
+                      "value": "{{$_POST.URL}}"
+                    },
+                    {
+                      "table": "user",
+                      "column": "instrument",
+                      "type": "text",
+                      "value": "{{$_POST.instrument}}"
+                    },
+                    {
+                      "table": "user",
+                      "column": "group",
+                      "type": "number",
+                      "value": "{{$_POST.group}}"
+                    },
+                    {
+                      "table": "user",
+                      "column": "date_registered",
+                      "type": "datetime",
+                      "value": "{{$_POST.date_registered}}"
+                    },
+                    {
+                      "table": "user",
+                      "column": "password",
+                      "type": "text",
+                      "value": "{{hashPassword}}"
+                    }
+                  ],
+                  "table": "user",
+                  "wheres": {
+                    "condition": "AND",
+                    "rules": [
+                      {
+                        "id": "user_id",
+                        "type": "double",
+                        "operator": "equal",
+                        "value": "{{$_POST.user_id}}",
+                        "data": {
+                          "column": "user_id"
+                        },
+                        "operation": "="
+                      }
+                    ]
+                  },
+                  "returning": "user_id",
+                  "query": "update `user` set `first_name` = ?, `last_name` = ?, `member_id` = ?, `email` = ?, `address` = ?, `city` = ?, `state` = ?, `postal_code` = ?, `home_phone` = ?, `cell_phone` = ?, `URL` = ?, `instrument` = ?, `group` = ?, `date_registered` = ?, `password` = ? where `user_id` = ? returning `user_id`",
+                  "params": [
+                    {
+                      "name": ":P1",
+                      "type": "expression",
+                      "value": "{{$_POST.first_name}}",
+                      "test": ""
+                    },
+                    {
+                      "name": ":P2",
+                      "type": "expression",
+                      "value": "{{$_POST.last_name}}",
+                      "test": ""
+                    },
+                    {
+                      "name": ":P3",
+                      "type": "expression",
+                      "value": "{{$_POST.member_id}}",
+                      "test": ""
+                    },
+                    {
+                      "name": ":P4",
+                      "type": "expression",
+                      "value": "{{$_POST.email}}",
+                      "test": ""
+                    },
+                    {
+                      "name": ":P5",
+                      "type": "expression",
+                      "value": "{{$_POST.address}}",
+                      "test": ""
+                    },
+                    {
+                      "name": ":P6",
+                      "type": "expression",
+                      "value": "{{$_POST.city}}",
+                      "test": ""
+                    },
+                    {
+                      "name": ":P7",
+                      "type": "expression",
+                      "value": "{{$_POST.state}}",
+                      "test": ""
+                    },
+                    {
+                      "name": ":P8",
+                      "type": "expression",
+                      "value": "{{$_POST.postal_code}}",
+                      "test": ""
+                    },
+                    {
+                      "name": ":P9",
+                      "type": "expression",
+                      "value": "{{$_POST.home_phone}}",
+                      "test": ""
+                    },
+                    {
+                      "name": ":P10",
+                      "type": "expression",
+                      "value": "{{$_POST.cell_phone}}",
+                      "test": ""
+                    },
+                    {
+                      "name": ":P11",
+                      "type": "expression",
+                      "value": "{{$_POST.URL}}",
+                      "test": ""
+                    },
+                    {
+                      "name": ":P12",
+                      "type": "expression",
+                      "value": "{{$_POST.instrument}}",
+                      "test": ""
+                    },
+                    {
+                      "name": ":P13",
+                      "type": "expression",
+                      "value": "{{$_POST.group}}",
+                      "test": ""
+                    },
+                    {
+                      "name": ":P14",
+                      "type": "expression",
+                      "value": "{{$_POST.date_registered}}",
+                      "test": ""
+                    },
+                    {
+                      "name": ":P15",
+                      "type": "expression",
+                      "value": "{{hashPassword}}",
+                      "test": ""
+                    },
+                    {
+                      "operator": "equal",
+                      "type": "expression",
+                      "name": ":P16",
+                      "value": "{{$_POST.user_id}}",
+                      "test": ""
+                    }
+                  ]
+                }
+              },
+              "meta": [
+                {
+                  "name": "affected",
+                  "type": "number"
+                }
+              ]
+            }
+          }
+        },
+        "outputType": "boolean"
+      },
+      {
+        "name": "hashPassword",
+        "module": "crypto",
+        "action": "passwordHash",
+        "options": {
+          "password": "{{$_POST.password}}",
+          "algo": "argon2id"
+        },
+        "output": true,
+        "outputType": "text",
+        "globalVars": {
+          "$_POST": [
+            {
+              "name": "password",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      {
+        "name": "updateUser",
+        "module": "dbupdater",
+        "action": "update",
+        "options": {
+          "connection": "db",
+          "sql": {
+            "type": "update",
+            "values": [
+              {
+                "table": "user",
+                "column": "first_name",
+                "type": "text",
+                "value": "{{$_POST.first_name}}"
+              },
+              {
+                "table": "user",
+                "column": "last_name",
+                "type": "text",
+                "value": "{{$_POST.last_name}}"
+              },
+              {
+                "table": "user",
+                "column": "member_id",
+                "type": "text",
+                "value": "{{$_POST.member_id}}"
+              },
+              {
+                "table": "user",
+                "column": "email",
+                "type": "text",
+                "value": "{{$_POST.email}}"
+              },
+              {
+                "table": "user",
+                "column": "address",
+                "type": "text",
+                "value": "{{$_POST.address}}"
+              },
+              {
+                "table": "user",
+                "column": "city",
+                "type": "text",
+                "value": "{{$_POST.city}}"
+              },
+              {
+                "table": "user",
+                "column": "state",
+                "type": "text",
+                "value": "{{$_POST.state}}"
+              },
+              {
+                "table": "user",
+                "column": "postal_code",
+                "type": "text",
+                "value": "{{$_POST.postal_code}}"
+              },
+              {
+                "table": "user",
+                "column": "home_phone",
+                "type": "text",
+                "value": "{{$_POST.home_phone}}"
+              },
+              {
+                "table": "user",
+                "column": "cell_phone",
+                "type": "text",
+                "value": "{{$_POST.cell_phone}}"
+              },
+              {
+                "table": "user",
+                "column": "URL",
+                "type": "text",
+                "value": "{{$_POST.URL}}"
+              },
+              {
+                "table": "user",
+                "column": "instrument",
+                "type": "text",
+                "value": "{{$_POST.instrument}}"
+              },
+              {
+                "table": "user",
+                "column": "group",
+                "type": "number",
+                "value": "{{$_POST.group}}"
+              },
+              {
+                "table": "user",
+                "column": "date_registered",
+                "type": "datetime",
+                "value": "{{$_POST.date_registered}}"
+              },
+              {
+                "table": "user",
+                "column": "password",
+                "type": "text",
+                "value": "{{hashPassword}}"
+              }
+            ],
+            "table": "user",
+            "wheres": {
+              "condition": "AND",
+              "rules": [
+                {
+                  "id": "user_id",
+                  "type": "double",
+                  "operator": "equal",
+                  "value": "{{$_POST.user_id}}",
+                  "data": {
+                    "column": "user_id"
+                  },
+                  "operation": "="
+                }
+              ]
+            },
+            "returning": "user_id",
+            "query": "update `user` set `first_name` = ?, `last_name` = ?, `member_id` = ?, `email` = ?, `address` = ?, `city` = ?, `state` = ?, `postal_code` = ?, `home_phone` = ?, `cell_phone` = ?, `URL` = ?, `instrument` = ?, `group` = ?, `date_registered` = ?, `password` = ? where `user_id` = ? returning `user_id`",
+            "params": [
+              {
+                "name": ":P1",
+                "type": "expression",
+                "value": "{{$_POST.first_name}}",
+                "test": ""
+              },
+              {
+                "name": ":P2",
+                "type": "expression",
+                "value": "{{$_POST.last_name}}",
+                "test": ""
+              },
+              {
+                "name": ":P3",
+                "type": "expression",
+                "value": "{{$_POST.member_id}}",
+                "test": ""
+              },
+              {
+                "name": ":P4",
+                "type": "expression",
+                "value": "{{$_POST.email}}",
+                "test": ""
+              },
+              {
+                "name": ":P5",
+                "type": "expression",
+                "value": "{{$_POST.address}}",
+                "test": ""
+              },
+              {
+                "name": ":P6",
+                "type": "expression",
+                "value": "{{$_POST.city}}",
+                "test": ""
+              },
+              {
+                "name": ":P7",
+                "type": "expression",
+                "value": "{{$_POST.state}}",
+                "test": ""
+              },
+              {
+                "name": ":P8",
+                "type": "expression",
+                "value": "{{$_POST.postal_code}}",
+                "test": ""
+              },
+              {
+                "name": ":P9",
+                "type": "expression",
+                "value": "{{$_POST.home_phone}}",
+                "test": ""
+              },
+              {
+                "name": ":P10",
+                "type": "expression",
+                "value": "{{$_POST.cell_phone}}",
+                "test": ""
+              },
+              {
+                "name": ":P11",
+                "type": "expression",
+                "value": "{{$_POST.URL}}",
+                "test": ""
+              },
+              {
+                "name": ":P12",
+                "type": "expression",
+                "value": "{{$_POST.instrument}}",
+                "test": ""
+              },
+              {
+                "name": ":P13",
+                "type": "expression",
+                "value": "{{$_POST.group}}",
+                "test": ""
+              },
+              {
+                "name": ":P14",
+                "type": "expression",
+                "value": "{{$_POST.date_registered}}",
+                "test": ""
+              },
+              {
+                "name": ":P15",
+                "type": "expression",
+                "value": "{{hashPassword}}",
+                "test": ""
+              },
+              {
+                "operator": "equal",
+                "type": "expression",
+                "name": ":P16",
+                "value": "{{$_POST.user_id}}",
+                "test": ""
+              }
+            ]
+          }
+        },
+        "meta": [
+          {
+            "name": "affected",
+            "type": "number"
+          }
+        ],
+        "collapsed": true
+      },
+      {
+        "name": "insert",
+        "module": "dbupdater",
+        "action": "insert",
+        "options": {
+          "connection": "db",
+          "sql": {
+            "type": "insert",
+            "values": [
+              {
+                "table": "role",
+                "column": "user_id",
+                "type": "text",
+                "value": "{{$_POST.user_id}}"
+              },
+              {
+                "table": "role",
+                "column": "role",
+                "type": "text",
+                "value": "A"
+              }
+            ],
+            "table": "role",
+            "returning": "role_id",
+            "query": "insert into `role` (`role`, `user_id`) values (?, ?)",
+            "params": [
+              {
+                "name": ":P1",
+                "type": "expression",
+                "value": "{{$_POST.user_id}}",
+                "test": ""
+              }
+            ]
+          }
+        },
+        "meta": [
+          {
+            "name": "identity",
+            "type": "text"
+          },
+          {
+            "name": "affected",
+            "type": "number"
+          }
+        ],
+        "collapsed": true,
+        "disabled": true
+      }
+    ]
+  },
+  "usedModules": {
+    "argon2": "^0.30.2"
+  }
+}

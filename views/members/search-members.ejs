@@ -1,0 +1,104 @@
+<!-- Wappler include head-page="layouts/members" fontawesome_5="cdn" bootstrap5="local" is="dmx-app" id="searchmembers" appConnect="local" components="{dmxBootstrap5TableGenerator:{},dmxDataTraversal:{},dmxFormatter:{}}" -->
+<dmx-serverconnect id="scReadUser" url="/api/members/read" dmx-param:filter="input1.value"></dmx-serverconnect>
+<dmx-data-detail id="data_detailUser" dmx-bind:data="scReadUser.data.query" key="user_id"></dmx-data-detail>
+<header>
+  <div class="row">
+    <div class="col">
+      <div class="card ms-3 me-3">
+        <div class="card-body">
+          <h4 class="card-title ms-0 pt-3 pb-3 ps-3 pe-3 style3 text-center">Search Members Database</h4>
+
+          <p class="card-text text-center">Search by first name or last name</p>
+          <div class="row">
+            <div class="col">
+              <div class="form-group mb-3 row">
+                <label for="input1" class="col-sm-2 col-form-label offset-0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Search</label>
+                <div class="col-sm-6">
+                  <input type="text" class="form-control" id="input1" name="input1" aria-describedby="input1_help" placeholder="Enter Keyword">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <div class="table-responsive">
+                <table class="table table-striped table-bordered table-hover">
+                  <thead>
+                    <tr>
+                      <th class="text-bg-primary mystyle">First name</th>
+                      <th class="text-bg-primary mystyle">Last name</th>
+                    </tr>
+                  </thead>
+                  <tbody is="dmx-repeat" dmx-generator="bs5table" dmx-bind:repeat="scReadUser.data.query" id="tableRepeat1">
+                    <tr dmx-on:click="data_detailUser.select(user_id)">
+                      <td dmx-text="first_name"></td>
+                      <td dmx-text="last_name"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="col">
+              <div class="table-responsive" dmx-show="data_detailUser.data">
+                <table class="table table-striped table-hover">
+                  <tbody dmx-generator="bs5table" dmx-populate="data_detailUser.data">
+
+                    <tr>
+                      <th>First name</th>
+                      <td dmx-text="data_detailUser.data.first_name"></td>
+                    </tr>
+                    <tr>
+                      <th>Last name</th>
+                      <td dmx-text="data_detailUser.data.last_name"></td>
+                    </tr>
+
+                    <tr>
+                      <th>Email</th>
+                      <td dmx-text="data_detailUser.data.email"></td>
+                    </tr>
+                    <tr>
+                      <th>Address</th>
+                      <td dmx-text="data_detailUser.data.address"></td>
+                    </tr>
+                    <tr>
+                      <th>City</th>
+                      <td dmx-text="data_detailUser.data.city"></td>
+                    </tr>
+                    <tr>
+                      <th>State</th>
+                      <td dmx-text="data_detailUser.data.state"></td>
+                    </tr>
+                    <tr>
+                      <th>Postal code</th>
+                      <td dmx-text="data_detailUser.data.postal_code"></td>
+                    </tr>
+                    <tr>
+                      <th>Home phone</th>
+                      <td dmx-text="data_detailUser.data.home_phone"></td>
+                    </tr>
+                    <tr>
+                      <th>Cell phone</th>
+                      <td dmx-text="data_detailUser.data.cell_phone"></td>
+                    </tr>
+                    <tr>
+                      <th>Url</th>
+                      <td dmx-text="data_detailUser.data.URL"></td>
+                    </tr>
+                    <tr>
+                      <th>Instrument</th>
+                      <td dmx-text="data_detailUser.data.instrument"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</header>
+<meta name="ac:route" content="/members/search-members">

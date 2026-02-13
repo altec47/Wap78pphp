@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "$_GET": [
+      {
+        "type": "text",
+        "name": "sort"
+      },
+      {
+        "type": "text",
+        "name": "dir"
+      },
+      {
+        "type": "text",
+        "name": "offset"
+      },
+      {
+        "type": "text",
+        "name": "limit"
+      },
+      {
+        "type": "text",
+        "name": "filter"
+      }
+    ]
+  },
+  "exec": {
+    "steps": [
+      {
+        "name": "",
+        "module": "auth",
+        "action": "restrict",
+        "options": {
+          "provider": "security",
+          "permissions": [
+            "Administrator"
+          ],
+          "loginUrl": "/",
+          "forbiddenUrl": "/"
+        }
+      },
+      {
+        "name": "queryUsers",
+        "module": "dbconnector",
+        "action": "select",
+        "options": {
+          "connection": "db",
+          "sql": {
+            "type": "SELECT",
+            "columns": [
+              {
+                "table": "user",
+                "column": "*"
+              }
+            ],
+            "params": [
+              {
+                "operator": "contains",
+                "type": "expression",
+                "name": ":P1",
+                "value": "{{$_GET.filter}}",
+                "test": ""
+              },
+              {
+                "operator": "contains",
+                "type": "expression",
+                "name": ":P2",
+                "value": "{{$_GET.filter}}",
+                "test": ""
+              },
+              {
+                "operator": "contains",
+                "type": "expression",
+                "name": ":P3",
+                "value": "{{$_GET.filter}}",
+                "test": ""
+              }
+            ],
+            "table": {
+              "name": "user"
+            },
+            "primary": "user_id",
+            "joins": [],
+            "orders": [
+              {
+                "table": "user",
+                "column": "first_name",
+                "direction": "ASC",
+                "recid": 1
+              },
+              {
+                "table": "user",
+                "column": "last_name",
+                "direction": "ASC",
+                "recid": 2
+              },
+              {
+                "table": "user",
+                "column": "member_id",
+                "direction": "ASC",
+                "recid": 3
+              },
+              {
+                "table": "user",
+                "column": "email",
+                "direction": "ASC",
+                "recid": 4
+              },
+              {
+                "table": "user",
+                "column": "address",
+                "direction": "ASC",
+                "recid": 5
+              },
+              {
+                "table": "user",
+                "column": "city",
+                "direction": "ASC",
+                "recid": 6
+              },
+              {
+                "table": "user",
+                "column": "state",
+                "direction": "ASC",
+                "recid": 7
+              },
+              {
+                "table": "user",
+                "column": "postal_code",
+                "direction": "ASC",
+                "recid": 8
+              },
+              {
+                "table": "user",
+                "column": "home_phone",
+                "direction": "ASC",
+                "recid": 9
+              },
+              {
+                "table": "user",
+                "column": "cell_phone",
+                "direction": "ASC",
+                "recid": 10
+              },
+              {
+                "table": "user",
+                "column": "URL",
+                "direction": "ASC",
+                "recid": 11
+              },
+              {
+                "table": "user",
+                "column": "instrument",
+                "direction": "ASC",
+                "recid": 12
+              },
+              {
+                "table": "user",
+                "column": "group",
+                "direction": "ASC",
+                "recid": 13
+              },
+              {
+                "table": "user",
+                "column": "date_registered",
+                "direction": "ASC",
+                "recid": 14
+              }
+            ],
+            "query": "select * from `user` where `user`.`first_name` like ? or `user`.`last_name` like ? or `user`.`member_id` like ? order by `first_name` ASC, `last_name` ASC, `member_id` ASC, `email` ASC, `address` ASC, `city` ASC, `state` ASC, `postal_code` ASC, `home_phone` ASC, `cell_phone` ASC, `URL` ASC, `instrument` ASC, `group` ASC, `date_registered` ASC",
+            "wheres": {
+              "condition": "OR",
+              "rules": [
+                {
+                  "id": "user.first_name",
+                  "field": "user.first_name",
+                  "type": "string",
+                  "operator": "contains",
+                  "value": "{{$_GET.filter}}",
+                  "data": {
+                    "table": "user",
+                    "column": "first_name",
+                    "type": "text",
+                    "columnObj": {
+                      "type": "string",
+                      "maxLength": 255,
+                      "primary": false,
+                      "unique": false,
+                      "nullable": true,
+                      "name": "first_name"
+                    }
+                  },
+                  "operation": "LIKE",
+                  "table": "user"
+                },
+                {
+                  "id": "user.last_name",
+                  "field": "user.last_name",
+                  "type": "string",
+                  "operator": "contains",
+                  "value": "{{$_GET.filter}}",
+                  "data": {
+                    "table": "user",
+                    "column": "last_name",
+                    "type": "text",
+                    "columnObj": {
+                      "type": "string",
+                      "maxLength": 255,
+                      "primary": false,
+                      "unique": false,
+                      "nullable": true,
+                      "name": "last_name"
+                    }
+                  },
+                  "operation": "LIKE",
+                  "table": "user"
+                },
+                {
+                  "id": "user.member_id",
+                  "field": "user.member_id",
+                  "type": "string",
+                  "operator": "contains",
+                  "value": "{{$_GET.filter}}",
+                  "data": {
+                    "table": "user",
+                    "column": "member_id",
+                    "type": "text",
+                    "columnObj": {
+                      "type": "string",
+                      "maxLength": 255,
+                      "primary": false,
+                      "unique": false,
+                      "nullable": true,
+                      "default": "4",
+                      "name": "member_id"
+                    }
+                  },
+                  "operation": "LIKE",
+                  "table": "user"
+                }
+              ],
+              "conditional": null,
+              "valid": true
+            }
+          }
+        },
+        "output": true,
+        "meta": [
+          {
+            "type": "number",
+            "name": "user_id"
+          },
+          {
+            "type": "text",
+            "name": "first_name"
+          },
+          {
+            "type": "text",
+            "name": "last_name"
+          },
+          {
+            "type": "text",
+            "name": "member_id"
+          },
+          {
+            "type": "text",
+            "name": "password"
+          },
+          {
+            "type": "text",
+            "name": "email"
+          },
+          {
+            "type": "text",
+            "name": "address"
+          },
+          {
+            "type": "text",
+            "name": "city"
+          },
+          {
+            "type": "text",
+            "name": "state"
+          },
+          {
+            "type": "text",
+            "name": "postal_code"
+          },
+          {
+            "type": "text",
+            "name": "home_phone"
+          },
+          {
+            "type": "text",
+            "name": "cell_phone"
+          },
+          {
+            "type": "text",
+            "name": "URL"
+          },
+          {
+            "type": "text",
+            "name": "instrument"
+          },
+          {
+            "type": "number",
+            "name": "group"
+          },
+          {
+            "type": "datetime",
+            "name": "date_registered"
+          }
+        ],
+        "outputType": "array",
+        "collapsed": true
+      }
+    ]
+  }
+}

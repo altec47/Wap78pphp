@@ -1,0 +1,52 @@
+{
+  "name": "levels",
+  "module": "core",
+  "action": "setvalue",
+  "options": {
+    "value": [
+      {
+        "value": " Big Bands ",
+        "label": " Big Bands "
+      },
+      {
+        "value": " Blues R&B ",
+        "label": " Blues R&B "
+      },
+      {
+        "value": " Classical ",
+        "label": " Classical "
+      },
+      {
+        "value": " Dixieland Jazz ",
+        "label": " Dixieland Jazz "
+      },
+      {
+        "value": " Jazz Vocalist ",
+        "label": " Jazz Vocalist "
+      },
+      {
+        "value": " Original/Variety ",
+        "label": " Original/Variety "
+      },
+      {
+        "value": " Specialty ",
+        "label": " Specialty "
+      },
+      {
+        "value": " Top Forty ",
+        "label": " Top Forty "
+      },
+      {
+        "value": " World/Ethnic ",
+        "label": " World/Ethnic "
+      },
+      {
+        "value": " Musician Contractors ",
+        "label": " Musician Contractors "
+      }
+    ]
+  },
+  "meta": [],
+  "outputType": "array",
+  "output": true
+}

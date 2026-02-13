@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/">
+  <script src="/dmxAppConnect/dmxAppConnect.js"></script>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/bootstrap/5/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/dmxAppConnect/dmxRouting/dmxRouting.js" defer></script>
+  <script src="/dmxAppConnect/dmxBootstrap5Navigation/dmxBootstrap5Navigation.js" defer></script>
+  <link rel="stylesheet" href="/dmxAppConnect/dmxNotifications/dmxNotifications.css" />
+  <script src="/dmxAppConnect/dmxNotifications/dmxNotifications.js" defer></script>
+  <script src="/dmxAppConnect/dmxBrowser/dmxBrowser.js" defer></script>
+  <link rel="stylesheet" href="/dmxAppConnect/dmxBootstrap5TableGenerator/dmxBootstrap5TableGenerator.css" />
+  <script src="/dmxAppConnect/dmxDataTraversal/dmxDataTraversal.js" defer></script>
+  <script src="/dmxAppConnect/dmxBootstrap5Alert/dmxBootstrap5Alert.js" defer></script>
+  <link rel="stylesheet" href="/dmxAppConnect/dmxValidator/dmxValidator.css" />
+  <script src="/dmxAppConnect/dmxValidator/dmxValidator.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfmake@0.2.9/build/pdfmake.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfmake@0.2.9/build/vfs_fonts.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/html-to-pdfmake@2.5.2/browser.min.js" defer></script>
+  <script src="/dmxAppConnect/dmxPdfCreator/dmxPdfCreator.js" defer></script>
+  <script src="/dmxAppConnect/dmxDownload/dmxDownload.js" defer></script>
+  <script src="/dmxAppConnect/dmxFormatter/dmxFormatter.js" defer></script>
+  <script src="/dmxAppConnect/dmxMediumEditor/medium-editor.js" defer></script>
+  <link rel="stylesheet" href="/dmxAppConnect/dmxMediumEditor/dmxMediumEditor.css" />
+  <script src="/dmxAppConnect/dmxMediumEditor/dmxMediumEditor.js" defer></script>
+  <link rel="stylesheet" href="/dmxAppConnect/dmxMediumEditor/medium-editor.css" />
+  <link rel="stylesheet" href="/dmxAppConnect/dmxMediumEditor/themes/default.css" />
+  <script src="/dmxAppConnect/dmxBootstrap5Modal/dmxBootstrap5Modal.js" defer></script>
+  <link rel="stylesheet" href="/dmxAppConnect/dmxDropzone/dmxDropzone.css" />
+  <script src="/dmxAppConnect/dmxDropzone/dmxDropzone.js" defer></script>
+  <script src="/dmxAppConnect/dmxTyped/dmxTyped.js" defer></script>
+  <script src="/dmxAppConnect/dmxTyped/typed.min.js" defer></script>
+  <script src="/dmxAppConnect/dmxStateManagement/dmxStateManagement.js" defer></script>
+</head>
+
+<body is="dmx-app" id="members">
+  <dmx-serverconnect id="scIsAdmin" url="/api/security/isadmin"></dmx-serverconnect>
+  <dmx-serverconnect id="scUserLogedin" url="/api/security/user_loggedin"></dmx-serverconnect>
+  <dmx-serverconnect id="scUserLogout" url="/api/security/user_logout" noload="true"></dmx-serverconnect>
+  <dmx-notifications id="notifies1"></dmx-notifications>
+  <div is="dmx-browser" id="browser1"></div>
+
+  <main is="dmx-view" id="content" class="container-fluid ps-lg-0 ms-0 ps-0">
+    <header class="ms-0">
+      <div class="row ps-0">
+        <div class="nav-header col d-flex justify-content-around ms-0 pt-3">
+          <h1 class="text-light">Local 78 AFM<i class="fas fa-users ms-3 text-warning"></i></h1>
+          <nav class="navbar navbar-expand-lg">
+            <button class="navbar-toggler bg-dark-subtle" type="button" data-bs-toggle="collapse" data-bs-target="#navbar1_collapse" aria-controls="navbar1_collapse" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon bg-secondary-subtle"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbar1_collapse">
+              <div class="navbar-nav">
+                <a class="nav-item nav-link active text-light" href="/members/index">Home</a>
+                <a class="nav-item nav-link text-light" href="/members/search-members">Search Members</a>
+                <a class="nav-item nav-link text-light" href="/members/member-update">update Membership</a>
+                <a class="nav-item nav-link text-light" href="/admin/index" dmx-show="scIsAdmin.data.identity==scUserLogedin.data.query.user_id">Admin</a>
+                <div class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle text-light" data-bs-toggle="dropdown" href="#" id="dropdown1" role="button" aria-haspopup="true" aria-expanded="false">Referral Service</a>
+                  <div class="dropdown-menu" aria-labelledby="dropdown1">
+                    <a class="dropdown-item" href="/members/teachers">Instructors</a>
+                    <a class="dropdown-item" href="members/ensembles">Ensembles</a>
+                    <a class="dropdown-item" href="/members/Duos">Duos</a>
+                    <a class="dropdown-item" href="/members/solo">Solos</a>
+                  </div>
+                </div>
+                <div class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle text-light" data-bs-toggle="dropdown" href="#" id="dropdown2" role="button" aria-haspopup="true" aria-expanded="false">PayDues </a>
+                  <div class="dropdown-menu" aria-labelledby="dropdown2">
+                    <a class="dropdown-item" href="https://jl-haas.com/index.php/payments/annual-dues#" target="_blank">Annual Dues</a>
+                    <a class="dropdown-item" href="https://jl-haas.com/index.php/payments/life-dues" target="_blank">Life Dues</a>
+                    <a class="dropdown-item" href="https://jl-haas.com/index.php/payments/reinstatement" target="_blank">Reinstatement</a>
+                  </div>
+                </div>
+                <a class="nav-item nav-link text-light" href="/members/contact">Contact Us</a>
+
+              </div>
+            </div>
+            <button id="btn1" class="btn text-bg-primary" dmx-on:click="browser1.goto('/logout');notifies1.success('You have logged out')">Logout</button>
+          </nav>
+        </div>
+
+      </div>
+    </header>
+    <%- await include(content, locals);%>
+  </main>
+  <script src="/bootstrap/5/js/bootstrap.bundle.min.js"></script>
+  <footer class="footer">
+    <div class="footer-wrap">
+      <p class="text-center text-white">© 2025 CNY Musicians Local 78. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+
+</html>
